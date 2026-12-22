@@ -18,7 +18,10 @@ import { Route as AuthenticatedCounselorRouteImport } from './routes/_authentica
 import { Route as AuthenticatedScoutRouteImport } from './routes/_authenticated/scout'
 import { Route as AuthenticatedCounselorIndexRouteImport } from './routes/_authenticated/counselor.index'
 import { Route as AuthenticatedScoutIndexRouteImport } from './routes/_authenticated/scout.index'
+import { Route as AuthenticatedScoutGlossaryRouteImport } from './routes/_authenticated/scout.glossary'
 import { Route as AuthenticatedScoutLabRouteImport } from './routes/_authenticated/scout.lab'
+import { Route as AuthenticatedScoutResourcesRouteImport } from './routes/_authenticated/scout.resources'
+import { Route as AuthenticatedScoutStartRouteImport } from './routes/_authenticated/scout.start'
 import { Route as AuthenticatedCounselorScoutScoutIdRouteImport } from './routes/_authenticated/counselor.scout.$scoutId'
 import { Route as AuthenticatedScoutModuleModuleIdRouteImport } from './routes/_authenticated/scout.module.$moduleId'
 
@@ -67,9 +70,26 @@ const AuthenticatedScoutIndexRoute = AuthenticatedScoutIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedScoutRoute,
 } as any)
+const AuthenticatedScoutGlossaryRoute =
+  AuthenticatedScoutGlossaryRouteImport.update({
+    id: '/glossary',
+    path: '/glossary',
+    getParentRoute: () => AuthenticatedScoutRoute,
+  } as any)
 const AuthenticatedScoutLabRoute = AuthenticatedScoutLabRouteImport.update({
   id: '/lab',
   path: '/lab',
+  getParentRoute: () => AuthenticatedScoutRoute,
+} as any)
+const AuthenticatedScoutResourcesRoute =
+  AuthenticatedScoutResourcesRouteImport.update({
+    id: '/resources',
+    path: '/resources',
+    getParentRoute: () => AuthenticatedScoutRoute,
+  } as any)
+const AuthenticatedScoutStartRoute = AuthenticatedScoutStartRouteImport.update({
+  id: '/start',
+  path: '/start',
   getParentRoute: () => AuthenticatedScoutRoute,
 } as any)
 const AuthenticatedCounselorScoutScoutIdRoute =
@@ -92,7 +112,10 @@ export interface FileRoutesByFullPath {
   '/setup': typeof SetupRoute
   '/counselor': typeof AuthenticatedCounselorRouteWithChildren
   '/scout': typeof AuthenticatedScoutRouteWithChildren
+  '/scout/glossary': typeof AuthenticatedScoutGlossaryRoute
   '/scout/lab': typeof AuthenticatedScoutLabRoute
+  '/scout/resources': typeof AuthenticatedScoutResourcesRoute
+  '/scout/start': typeof AuthenticatedScoutStartRoute
   '/counselor/': typeof AuthenticatedCounselorIndexRoute
   '/scout/': typeof AuthenticatedScoutIndexRoute
   '/counselor/scout/$scoutId': typeof AuthenticatedCounselorScoutScoutIdRoute
@@ -103,7 +126,10 @@ export interface FileRoutesByTo {
   '/auth': typeof AuthRoute
   '/counselor-login': typeof CounselorLoginRoute
   '/setup': typeof SetupRoute
+  '/scout/glossary': typeof AuthenticatedScoutGlossaryRoute
   '/scout/lab': typeof AuthenticatedScoutLabRoute
+  '/scout/resources': typeof AuthenticatedScoutResourcesRoute
+  '/scout/start': typeof AuthenticatedScoutStartRoute
   '/counselor': typeof AuthenticatedCounselorIndexRoute
   '/scout': typeof AuthenticatedScoutIndexRoute
   '/counselor/scout/$scoutId': typeof AuthenticatedCounselorScoutScoutIdRoute
@@ -118,7 +144,10 @@ export interface FileRoutesById {
   '/setup': typeof SetupRoute
   '/_authenticated/counselor': typeof AuthenticatedCounselorRouteWithChildren
   '/_authenticated/scout': typeof AuthenticatedScoutRouteWithChildren
+  '/_authenticated/scout/glossary': typeof AuthenticatedScoutGlossaryRoute
   '/_authenticated/scout/lab': typeof AuthenticatedScoutLabRoute
+  '/_authenticated/scout/resources': typeof AuthenticatedScoutResourcesRoute
+  '/_authenticated/scout/start': typeof AuthenticatedScoutStartRoute
   '/_authenticated/counselor/': typeof AuthenticatedCounselorIndexRoute
   '/_authenticated/scout/': typeof AuthenticatedScoutIndexRoute
   '/_authenticated/counselor/scout/$scoutId': typeof AuthenticatedCounselorScoutScoutIdRoute
@@ -133,7 +162,10 @@ export interface FileRouteTypes {
     | '/setup'
     | '/counselor'
     | '/scout'
+    | '/scout/glossary'
     | '/scout/lab'
+    | '/scout/resources'
+    | '/scout/start'
     | '/counselor/'
     | '/scout/'
     | '/counselor/scout/$scoutId'
@@ -144,7 +176,10 @@ export interface FileRouteTypes {
     | '/auth'
     | '/counselor-login'
     | '/setup'
+    | '/scout/glossary'
     | '/scout/lab'
+    | '/scout/resources'
+    | '/scout/start'
     | '/counselor'
     | '/scout'
     | '/counselor/scout/$scoutId'
@@ -158,7 +193,10 @@ export interface FileRouteTypes {
     | '/setup'
     | '/_authenticated/counselor'
     | '/_authenticated/scout'
+    | '/_authenticated/scout/glossary'
     | '/_authenticated/scout/lab'
+    | '/_authenticated/scout/resources'
+    | '/_authenticated/scout/start'
     | '/_authenticated/counselor/'
     | '/_authenticated/scout/'
     | '/_authenticated/counselor/scout/$scoutId'
@@ -238,11 +276,32 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedScoutIndexRouteImport
       parentRoute: typeof AuthenticatedScoutRoute
     }
+    '/_authenticated/scout/glossary': {
+      id: '/_authenticated/scout/glossary'
+      path: '/glossary'
+      fullPath: '/scout/glossary'
+      preLoaderRoute: typeof AuthenticatedScoutGlossaryRouteImport
+      parentRoute: typeof AuthenticatedScoutRoute
+    }
     '/_authenticated/scout/lab': {
       id: '/_authenticated/scout/lab'
       path: '/lab'
       fullPath: '/scout/lab'
       preLoaderRoute: typeof AuthenticatedScoutLabRouteImport
+      parentRoute: typeof AuthenticatedScoutRoute
+    }
+    '/_authenticated/scout/resources': {
+      id: '/_authenticated/scout/resources'
+      path: '/resources'
+      fullPath: '/scout/resources'
+      preLoaderRoute: typeof AuthenticatedScoutResourcesRouteImport
+      parentRoute: typeof AuthenticatedScoutRoute
+    }
+    '/_authenticated/scout/start': {
+      id: '/_authenticated/scout/start'
+      path: '/start'
+      fullPath: '/scout/start'
+      preLoaderRoute: typeof AuthenticatedScoutStartRouteImport
       parentRoute: typeof AuthenticatedScoutRoute
     }
     '/_authenticated/counselor/scout/$scoutId': {
@@ -280,13 +339,19 @@ const AuthenticatedCounselorRouteWithChildren =
   )
 
 interface AuthenticatedScoutRouteChildren {
+  AuthenticatedScoutGlossaryRoute: typeof AuthenticatedScoutGlossaryRoute
   AuthenticatedScoutLabRoute: typeof AuthenticatedScoutLabRoute
+  AuthenticatedScoutResourcesRoute: typeof AuthenticatedScoutResourcesRoute
+  AuthenticatedScoutStartRoute: typeof AuthenticatedScoutStartRoute
   AuthenticatedScoutIndexRoute: typeof AuthenticatedScoutIndexRoute
   AuthenticatedScoutModuleModuleIdRoute: typeof AuthenticatedScoutModuleModuleIdRoute
 }
 
 const AuthenticatedScoutRouteChildren: AuthenticatedScoutRouteChildren = {
+  AuthenticatedScoutGlossaryRoute: AuthenticatedScoutGlossaryRoute,
   AuthenticatedScoutLabRoute: AuthenticatedScoutLabRoute,
+  AuthenticatedScoutResourcesRoute: AuthenticatedScoutResourcesRoute,
+  AuthenticatedScoutStartRoute: AuthenticatedScoutStartRoute,
   AuthenticatedScoutIndexRoute: AuthenticatedScoutIndexRoute,
   AuthenticatedScoutModuleModuleIdRoute: AuthenticatedScoutModuleModuleIdRoute,
 }

@@ -6,14 +6,22 @@ import { Brand } from "./Brand";
 import { signOutEverywhere } from "@/lib/session";
 import type { ReactNode } from "react";
 
-export function AppHeader({ home, who, nav }: { home: "/scout" | "/counselor"; who: string; nav?: ReactNode }) {
+export function AppHeader({
+  home,
+  who,
+  nav,
+}: {
+  home: "/scout" | "/counselor";
+  who: string;
+  nav?: ReactNode;
+}) {
   const qc = useQueryClient();
   const navigate = useNavigate();
   return (
     <header className="no-print bg-primary text-primary-foreground">
       <div className="mx-auto flex max-w-7xl items-center gap-8 px-8 py-4">
         <Brand to={home} />
-        <nav className="flex flex-1 items-center gap-1">{nav}</nav>
+        <nav className="flex flex-1 flex-wrap items-center gap-1">{nav}</nav>
         <span className="text-sm opacity-90">{who}</span>
         <Button
           variant="hero"
@@ -53,6 +61,9 @@ export function StatusPill({ status, label }: { status: string; label: string })
           : status === "in_progress" || status === "draft"
             ? "bg-secondary text-secondary-foreground"
             : "bg-muted text-muted-foreground";
-  return <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-bold ${cls}`}>{label}</span>;
+  return (
+    <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-bold ${cls}`}>
+      {label}
+    </span>
+  );
 }
-

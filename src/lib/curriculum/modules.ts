@@ -1,15 +1,29 @@
-// Original instructional content written for Troop 99. It maps to the sections of the
-// "Programming Merit Badge Workbook" (US Scouting Service Project, Jan 2024) and the 2025
-// Programming pamphlet by requirement number only. No text is copied from either source.
+// Original lessons for Troop 99. Facts follow the 2025 Programming merit badge requirements
+// and the 2025 Programming pamphlet (ISBN 978-0-8395-0029-2). Wording here is original.
+// Trace labels such as P87 point at the pamphlet page a card is based on. No pamphlet
+// text is copied.
 
-export type LessonCard = { title: string; body: string[]; tip?: string };
+export type LessonLink = { href: string; label: string };
+
+export type LessonCard = {
+  title: string;
+  body: string[];
+  tip?: string;
+  trace?: string;
+  links?: LessonLink[];
+};
+
+export type QuestionChoice = { value: string; label: string };
 
 export type Question = {
-  id: string; // stable key used in the database, e.g. "1a.q1"
-  req: string; // workbook requirement, e.g. "1a"
+  id: string;
+  req: string;
   prompt: string;
   help?: string;
   rows?: number;
+  /** Set only on Requirement 6. The question counts only when 6.choice matches. */
+  option?: "6a" | "6b";
+  choices?: QuestionChoice[];
 };
 
 export type Signoff = { id: string; req: string; label: string };
@@ -26,121 +40,313 @@ export type Module = {
   codeLab?: boolean;
 };
 
+export const DIGITAL_SAFETY_VIDEO =
+  "https://filestore.scouting.org/filestore/YPSAT/YT%20Mod1%20Final%20Master%20Small.mp4";
+
 export const MODULES: Module[] = [
   {
     id: "m1",
     number: 1,
-    title: "Safety at the Keyboard",
-    summary: "Staying safe online and keeping your eyes, hands and body healthy while you code.",
+    title: "Safety",
+    summary:
+      "Watch the Digital Safety video with permission, then learn how to prevent and care for programming injuries.",
     reqs: ["1a", "1b"],
     lesson: [
       {
-        title: "Why we start with safety",
+        title: "Requirement 1(a): the Digital Safety video",
+        trace: "Requirement 1(a)",
         body: [
-          "Programmers spend a lot of time online and in front of screens. Before you write any code, you and a parent or guardian should agree on how you will use the internet safely.",
-          "Your troop counselor will confirm that your parent or guardian gave permission and that you watched an age-appropriate digital safety video together. This app never asks for your family's names or contact details.",
+          "Requirement 1(a) is to view the Personal Safety Awareness video called Digital Safety. Do that only with a parent or guardian's permission.",
+          "This badge does not add a Cyber Chip. Watching that video, with permission, is the online-safety step. Your counselor records the check-off after you have talked about it. The app never marks it complete on its own.",
         ],
-        tip: "Ask yourself: Would I be comfortable if my parent saw what I'm doing online right now?",
+        links: [
+          { href: DIGITAL_SAFETY_VIDEO, label: "Personal Safety Awareness video: Digital Safety" },
+        ],
+        tip: "Open the video only after a parent or guardian says you may.",
       },
       {
-        title: "Smart online habits",
+        title: "Security ideas that belong with digital safety",
+        trace: "P71–P74, P91",
         body: [
-          "Keep private information private: your full name, address, school, phone number, passwords and photos of yourself.",
-          "Never agree to meet someone you only know online. If something makes you uncomfortable, stop and tell a trusted adult right away. That is never 'getting in trouble' — it is being smart.",
-          "Only download programs or code from places your parent or counselor has approved. Unknown downloads can hide malware.",
+          "Security works best when it is planned from the start, because people who break into systems — often called hackers in this discussion — look for gaps.",
+          "Three goals show up together: confidentiality (only the right people see the information), integrity (the information stays accurate and unaltered), and availability (the system is there when it is needed). A flood of fake traffic, sometimes from computers taken over as zombies, attacks availability.",
+          "Identity theft is someone using your personal information as if they were you. Malware is software meant to cause harm. A trojan pretends to be useful. A worm copies itself across a network.",
+          "Home protections named in the pamphlet include encrypted Wi-Fi, installing security patches, keeping backups, and having a spare battery. Two-factor identification checks something you know, something you have, or something you are.",
         ],
       },
       {
-        title: "Your body matters too",
+        title: "Repetitive stress and other strains",
+        trace: "P87–P88",
         body: [
-          "Eyestrain happens when your eyes focus on a screen too long. Try the 20-20-20 rule: every 20 minutes, look at something about 20 feet away for 20 seconds. Blink often, and keep the screen about an arm's length away with good lighting.",
-          "Repetitive stress comes from doing the same small motion (typing, clicking) many times. Keep wrists straight, shoulders relaxed, and take a short stretch break.",
-          "Other concerns: sitting too long, poor posture, staying up late on screens, and tripping over cords. First aid is usually simple: rest, stretch, adjust your setup, and tell an adult if pain continues.",
+          "Programming injuries can look a lot like sports injuries. A repetitive stress injury (RSI) starts when the same motion pulls on a tendon or muscle faster than the body can recover. The area gets irritated, and the body sends extra fluid there.",
+          "Carpal tunnel syndrome is swelling in the narrow tunnel of the wrist that surrounds nerves. It can cause pain, tingling, or numbness. Cervical radiculopathy is a squeezed disk in the neck, sometimes from cradling a phone on the shoulder. Epicondylitis is what people call tennis elbow. Reflex sympathetic dystrophy can leave the hands dry and swollen, with less muscle control. Tendonitis is a tendon that is torn or inflamed.",
+          "Dehydration, back pain, eyestrain, and headaches show up alongside RSIs.",
         ],
-        tip: "Our Tuesday sessions are 30 minutes — a perfect length to stand and stretch at the end!",
+      },
+      {
+        title: "Ergonomics: set up the workstation",
+        trace: "P86, P89",
+        body: [
+          "Ergonomics is the science of designing equipment so people tire less and hurt less. A useful setup looks like this: the monitor is about an arm's length away (roughly 18 to 24 inches); the top of the screen is about eye level and you look slightly downward; knees are open at about 90 to 120 degrees; elbows are near 90 degrees; wrists are straight and supported; the mouse sits in front of the elbow; the keyboard is at elbow height; your back rests on the chair and makes about a 90-degree angle with your legs; feet are flat on the floor or a footrest; your head stays balanced instead of tipping.",
+          "A kinder workstation also has enough indirect light, a monitor at eye level, a keyboard at elbow height, padding in front of the keyboard, support you can adjust at the lower back, and a footrest.",
+        ],
+      },
+      {
+        title: "Prevention, breaks, first aid, and electricity",
+        trace: "P88–P89",
+        body: [
+          "Prevent trouble with a good setup, real posture, and breaks. Drink water — about four 8-ounce glasses a day. Soda and juice do not take water's place. Keep the room well lit, keep the monitor from glaring, and avoid a huge brightness jump between the screen and the room.",
+          "On an eye break, look at something more than 20 feet away. On a typing break, rest your hands relaxed, flat, and straight. Take a rest break about every 30 minutes. An exercise break means standing up, stretching, rotating your head and shoulders, and moving your arms and legs.",
+          "First aid for an RSI: an ice pack; an elastic support that is not tight enough to cut off circulation; rest; an anti-inflammatory pain reliever only as a physician recommends; heat is sometimes used after 24 hours; gentle movement as the pain eases. Get medical help if the pain is severe or will not go away.",
+          "Electrical safety: keep food and drinks away from machines that are plugged in, store cords so nobody trips, use proper grounding, and unplug equipment when it is not in use — especially in a thunderstorm.",
+        ],
+        tip: "If something hurts and does not fade, tell an adult and a doctor. Do not try to push through it.",
       },
     ],
     questions: [
-      { id: "1a.q1", req: "1a", prompt: "In your own words, name three pieces of personal information you should never share online, and why.", rows: 4 },
-      { id: "1a.q2", req: "1a", prompt: "After watching a digital safety video with your parent or guardian, what is one thing you talked about together?", help: "Your counselor will also check this off in person during a discussion.", rows: 4 },
-      { id: "1a.q3", req: "1a", prompt: "What would you do if someone online asked you to keep a secret from your parents?", rows: 3 },
-      { id: "1b.q1", req: "1b", prompt: "Explain how to prevent eyestrain and what to do if your eyes start to feel tired.", rows: 4 },
-      { id: "1b.q2", req: "1b", prompt: "What is a repetitive stress injury? Describe two ways to prevent it.", rows: 4 },
-      { id: "1b.q3", req: "1b", prompt: "Name one other computer-related health or safety concern and the first aid or prevention for it.", rows: 3 },
+      {
+        id: "1a.q1",
+        req: "1a",
+        prompt:
+          "With a parent or guardian's permission, watch the Personal Safety Awareness video called Digital Safety. What is one idea from it you want to remember?",
+        help: "The video link is on the first lesson card. Your counselor also confirms permission in person.",
+        rows: 4,
+      },
+      {
+        id: "1a.q2",
+        req: "1a",
+        prompt: "What did you and your parent or guardian talk about after the video?",
+        rows: 4,
+      },
+      {
+        id: "1a.q3",
+        req: "1a",
+        prompt:
+          "In your own words, explain one security idea from the lesson: hackers, confidentiality / integrity / availability, identity theft, or malware (including a trojan or a worm).",
+        rows: 4,
+      },
+      {
+        id: "1b.q1",
+        req: "1b",
+        prompt:
+          "How can you prevent eyestrain while programming, and what should you do on an eye break?",
+        rows: 4,
+      },
+      {
+        id: "1b.q2",
+        req: "1b",
+        prompt:
+          "What is a repetitive stress injury? Name at least two kinds from the lesson and two ways to prevent them.",
+        rows: 5,
+      },
+      {
+        id: "1b.q3",
+        req: "1b",
+        prompt:
+          "Describe first aid for an RSI, and one electrical-safety or hydration rule for a programming session.",
+        rows: 4,
+      },
     ],
     signoffs: [
-      { id: "1a.permission", req: "1a", label: "Parent/guardian permission and safety video confirmed (discussed with counselor)" },
-      { id: "1b.discussion", req: "1b", label: "Discussed prevention and first aid for computer-related injuries" },
+      {
+        id: "1a.permission",
+        req: "1a",
+        label:
+          "Parent or guardian permission confirmed, and the Digital Safety video was discussed",
+      },
+      {
+        id: "1b.discussion",
+        req: "1b",
+        label:
+          "Discussed first aid and prevention for programming injuries, including repetitive stress and eyestrain",
+      },
     ],
   },
   {
     id: "m2",
     number: 2,
     title: "History of Programming",
-    summary: "From looms and punch cards to the languages we use today.",
-    reqs: ["2a", "2b"],
+    summary: "Milestones from punched cards to the web, and how languages changed.",
+    reqs: ["2"],
     lesson: [
       {
-        title: "Instructions before electronics",
+        title: "Looms, bits, and machine code",
+        trace: "P12–P14 · Requirement 2",
         body: [
-          "Long before electronic computers, people built machines that followed instructions. In the early 1800s, weaving looms used cards with holes to control patterns — an early idea of 'stored instructions'.",
-          "In the 1840s, Ada Lovelace wrote notes describing how a proposed calculating engine could follow a sequence of steps. Many people call her the first computer programmer.",
+          "In the early 1800s, the French weaver Joseph-Marie Jacquard built a loom that followed instructions punched into cards. Swap the cards and the cloth pattern changed. That idea — stored instructions — became a root of programming.",
+          "Binary, or machine code, is a machine's own language. 1 means on and 0 means off. Every modern language eventually turns human instructions into binary. Machine code is hard to read and tedious to write.",
+          "A bit is one of those on/off digits. A byte is eight bits. ASCII is a code that maps characters to bytes. The letters B, S, and A are 01000010, 01010011, and 01000001.",
         ],
       },
       {
-        title: "The electronic age",
+        title: "Assembly, then languages that travel",
+        trace: "P15–P17",
         body: [
-          "In the 1940s, large electronic computers were programmed by flipping switches and plugging cables. Later, programs were stored in memory, which made changing them much faster.",
-          "Grace Hopper helped create one of the first compilers — a program that turns human-friendly words into machine instructions. She also popularized the word 'debugging'.",
-          "Personal computers in the 1970s–80s, the World Wide Web in the 1990s, and smartphones in the 2000s each brought programming to more people.",
+          "Assembly language uses names instead of raw numbers. It is tied to one kind of processor, so it is not portable. Processors still end up running higher-level languages by way of that low level.",
+          "In the 1950s and 1960s, languages such as BASIC, Fortran, and LISP could move across processors and operating systems. Pascal was built to teach newer computer-science ideas. Fortran and COBOL were shaped for science and for business.",
+          "FORTRAN means Formula Translation. It appeared in the 1950s for science and engineering, and it is still used on supercomputers for work such as weather and climate models. COBOL (COmmon Business-Oriented Language) processes business data for banks, utilities, manufacturers, and government. Pascal, named for Blaise Pascal, encouraged structured programming: code that is cleaner and easier to test, debug, and change. It was used for a long time to teach beginners.",
+          "The pamphlet notes that more than 2,500 programming languages exist.",
+        ],
+        tip: "A strong milestone answer says what happened, about when, and why it mattered. You need at least three.",
+      },
+      {
+        title: "C, shared ideas, and objects",
+        trace: "P18–P21",
+        body: [
+          "C was designed for UNIX, a multiuser operating system from 1969. Most general-purpose operating-system code is C or C++. People also use C to build other languages, to program robots, and for scientific engineering.",
+          "John von Neumann (1903–1957) described conditional control transfer. That idea led to subroutines, loops, branches such as if/then, and libraries of reusable code so programmers do not rebuild the same solution every time.",
+          "Object-oriented programming organizes a program as objects that interact. The idea was visible by the mid-1960s. Simula arrived in the 1960s, Smalltalk in the 1970s, C++ and Eiffel in the 1980s, and Java in the 1990s. C++ began in 1979 as “C with Classes.” Most graphical operating systems, including Windows, are written in C++. Java, from 1995, is machine independent: write it once and run it in many places. C# is aimed at Windows environments.",
         ],
       },
       {
-        title: "How languages evolved",
+        title: "Hello World and the web",
+        trace: "P21–P23",
         body: [
-          "Machine code is just numbers the processor understands. Assembly language gave those numbers short names.",
-          "High-level languages like FORTRAN and COBOL (1950s) let people write closer to math and English. Later languages like C, Java, Python and JavaScript added new ideas: structure, objects, safety and easier reading.",
-          "Today, block-based languages like Scratch let beginners build programs by snapping pieces together — the ideas are the same as typed code.",
+          "The Hello World tradition is traced to Brian Kernighan's 1974 tutorial for a language called B. The best-known example is in Kernighan and Ritchie's 1978 book on C.",
+          "The web is files on internet servers, fetched with HTTP. HTML was the first language created specifically for the web, and it describes structure. JavaScript was released in 1995, at first under the name LiveScript, to make pages respond to people. PHP builds pages that change; the name started as Personal Home Page and later became PHP: Hypertext Preprocessor.",
         ],
-        tip: "A good history answer says WHAT happened, roughly WHEN, and WHY it mattered.",
       },
     ],
     questions: [
-      { id: "2a.q1", req: "2a", prompt: "Historical milestone #1: What happened, about when, and why was it important?", rows: 4 },
-      { id: "2a.q2", req: "2a", prompt: "Historical milestone #2: What happened, about when, and why was it important?", rows: 4 },
-      { id: "2a.q3", req: "2a", prompt: "Historical milestone #3: What happened, about when, and why was it important?", rows: 4 },
-      { id: "2b.q1", req: "2b", prompt: "Describe how programming languages have changed from machine code to modern languages. What problems did each change solve?", rows: 6 },
+      {
+        id: "2a.q1",
+        req: "2",
+        prompt:
+          "Historical milestone #1: What happened, about when, and why was it important to programming?",
+        rows: 4,
+      },
+      {
+        id: "2a.q2",
+        req: "2",
+        prompt:
+          "Historical milestone #2: What happened, about when, and why was it important to programming?",
+        rows: 4,
+      },
+      {
+        id: "2a.q3",
+        req: "2",
+        prompt:
+          "Historical milestone #3: What happened, about when, and why was it important to programming?",
+        rows: 4,
+      },
+      {
+        id: "2b.q1",
+        req: "2",
+        prompt:
+          "Describe how programming languages evolved, from machine code toward the languages people use now. What problem did each big change solve?",
+        rows: 6,
+      },
     ],
-    signoffs: [{ id: "2.discussion", req: "2a-2b", label: "Discussed history and evolution of programming with counselor" }],
+    signoffs: [
+      {
+        id: "2.discussion",
+        req: "2",
+        label:
+          "Discussed the history of programming and the evolution of programming languages, including at least three milestones",
+      },
+    ],
   },
   {
     id: "m3",
     number: 3,
-    title: "Languages & Programmed Devices",
-    summary: "Different languages for different jobs — and the hidden code in everyday things.",
+    title: "General Knowledge",
+    summary:
+      "What programming is, five languages and their industries, and three devices you rely on.",
     reqs: ["3a", "3b"],
     lesson: [
       {
-        title: "Why so many languages?",
+        title: "A computer does exactly what it is told",
+        trace: "P25",
         body: [
-          "Just like a toolbox has hammers and screwdrivers, programmers pick languages that fit the job.",
-          "Python is popular in science, data and education because it is easy to read. JavaScript runs inside web browsers. C and C++ are used where speed matters, like games and car systems. Java and Kotlin power many business systems and Android apps. SQL is used to ask questions of databases. Lua is small and often built into games and devices.",
+          "A computer does what its instructions say — nothing more and nothing less. Doing that over and over, very fast, is a big part of why programmed machines changed everyday life.",
+          "Programmed devices include smartphones, DVD players, digital cameras, thermostats, garage door openers, remote controls, wristwatches, alarm clocks, traffic lights, industrial robots, and musical greeting cards.",
+          "A processor turns circuits on and off and works with memory, displays, and motors. Programming is turning an idea into instructions.",
         ],
       },
       {
-        title: "Code is everywhere",
+        title: "Plan the work, then work the plan",
+        trace: "P26–P30",
         body: [
-          "A programmed device is any machine whose behavior is controlled by software. Microwaves, traffic lights, game consoles, smart watches, cars and thermostats all run code.",
-          "Think about what the device senses (input), what choices it makes (decisions) and what it does (output). That pattern will come back in Module 5!",
+          "Instructions have to be step by step. A decision can use only what the program can sense or has been told. Flowcharts draw that path: a rectangle is a process, and a diamond is a yes/no or true/false decision. That two-way choice is one reason computers use binary.",
+          "Step 1 is requirements: say what the program is for. Plan the work, then work the plan. The pamphlet's planning motto is the Six P's — a nudge to plan properly before the programming starts.",
+          "Step 2 is design. You might use a flowchart, a data-flow diagram, a system diagram, a storyboard, an object-oriented design, a database design, a network diagram, plain sentences, or pseudocode. Pseudocode for a robot that should drive until it meets a wall is just the steps in order: move, read the sensor, turn around if a wall is there, otherwise keep going, and repeat. State diagrams fit machines with clear situations, such as a garage door that waits, raises, waits, and lowers. LabVIEW is an example of a data-flow way of designing.",
+          "Step 3 is coding. Interpreted languages run right away. JavaScript, VBScript, PHP, and Perl are examples: quick to try, and they may not use the processor's full power. Compiled languages are turned from source code into machine code by a compiler. C++, Java, and Visual Basic are examples. Source code is the text the programmer wrote.",
+          "Choose a language because of what the program must do and what hardware it must run on. The companion site is scoutlife.org/programming.",
         ],
-        tip: "Look around your kitchen tonight and count the devices that have buttons and a display.",
+      },
+      {
+        title: "Sequences, choices, and loops",
+        trace: "P31, P36",
+        body: [
+          "A linear program is one instruction after another. A structured program also repeats and chooses: loops, go to, if/then, and while.",
+          "Loops include for, while, and repeat. An infinite loop never ends and can crash the program. That is why the Code Lab has a Stop button.",
+        ],
+      },
+      {
+        title: "Five languages, and why a field uses them",
+        trace: "P11–P70 · Requirement 3(a)",
+        body: [
+          "Pick five languages below. For each one, name an industry and a reason that comes from how the language works: portability, readability, the platform it targets, speed, or the habits of that industry.",
+          "Python is a scripting language. Indentation forms its if/else blocks. It runs on many platforms, has no separate compile step, and reads clearly. It shows up in scripting and in science and engineering.",
+          "JavaScript is a free scripting language for dynamic websites. It is already in the browser. It can read input from HTML and decide what to show. HTML, CSS, and XML are markup: they describe how information is structured or laid out. HTML gives a page its structure.",
+          "SQL is a special-purpose language for relational databases. It runs when a person interacts with the database. Its core actions include SELECT, INSERT, UPDATE, and DELETE. Websites use it constantly.",
+          "Java is free, runs on many platforms, and is described as write once, run anywhere. It dates to 1995 and is used for web applications of many sizes. C and C++ show up in operating systems, robots, and scientific engineering, and they are compiled. C# is object-oriented and used for Windows apps, including phone apps. Visual Basic .NET is object-oriented and used in Windows environments.",
+          "PHP is free and open source, builds dynamic pages, can send database commands, and is often used on smaller web projects. Objective-C is a compiled, fully object-oriented language that grew from C and is used on Apple devices. Ruby is an open-source object-oriented language used for web applications. MATLAB is a scripting language with tools for numeric analysis, used in science, engineering, and math.",
+          "Ladder logic looks like a drawing of relay wiring. It programs PLCs, the controllers in factories. NXT-G, EasyC, and Scratch are graphical or block languages used with LEGO Mindstorms, VEX, and with beginners learning animation and games. Fortran, COBOL, and Pascal still stand for science and supercomputing, business data, and teaching structured programming. .NET is used for large web apps on Windows-based servers.",
+        ],
+      },
+      {
+        title: "Where the code is hiding",
+        trace: "P33–P75 · Requirement 3(b)",
+        body: [
+          "Programming shows up in almost every part of modern life. A car can carry dozens to hundreds of processors.",
+          "On phones, almost everything you touch is software. The operating system is a framework. Some apps are built like websites in JavaScript. Others mix approaches, including drag-and-drop screens. An interface is how the computer and the person communicate.",
+          "Businesses program point-of-sale lanes (receipt printers, card readers, cash drawers — peripherals are devices outside the computer), warehouse inventory, accounting, and office documents. A troop example is a program that tracks patrol dues.",
+          "Factories use robots controlled by PLCs. Before that, relays did the switching. MODICON, in the late 1960s, was the first general-purpose PLC. Ladder logic draws a power rail, contacts, coils, and rungs. A PLC is built to be rugged, to repeat a task, and to handle many inputs and outputs.",
+          "Robots sense and react. Inputs can be a keyboard, a pendant, or sensors. A robot program often has sections for safety, the user interface, actions, position, and movement. Languages include C and C++ and graphical tools. The four D's — dirty, dangerous, difficult, and dull — are jobs robots are asked to take. Competitions include BEST, FRC, FTC, FLL, MATE, and VEX.",
+          "Web work uses four groups of languages: query, scripting, markup, and programming. A database is like a digital file cabinet. A request moves through layers; the programming language is the powerhouse, and the presentation layer is what you see. View Source on a page shows the markup the browser received.",
+          "Graphics are pixels. Each RGB channel runs from 0 to 255, which multiplies out to 16,777,216 colors. Animation uses frames. Other pieces are streaming, 3-D, trigonometry, special effects, and tools such as Scratch.",
+          "Entertainment devices include smart TVs, jump drives, game consoles, disc players, and set-top boxes (OpenTV is one system). Outdoors you meet GPS units, music players, and e-books. Careers sit in games, movies and TV, and motion capture.",
+          "Science programs run chemical instruments such as a gas chromatograph, materials tests, weather models on a grid of points using supercomputers, and simulations for drug research.",
+          "Engineering fields include electrical, mechanical, civil, chemical, computer, and aerospace. Computer models can stand in for wind tunnels and scale models. CAD, plus checks for flaws, fit, and stress, is everyday work. Languages named for this work include Fortran, C, C++, BASIC, Pascal, Java, and Ada, including parallel and object-oriented styles.",
+          "Cars contain networks, anti-lock brakes, a remote key, and a dashboard full of software. A typical car has about 50 million lines of code, and a luxury car can reach about 100 million. Traffic lights, timers, and sensors in the road are programmed too.",
+          "Airplanes, trains, ships, and mass transit depend on software, and safety-critical systems are tested heavily.",
+          "Information security covers hackers, encryption, credentials, logs, biometrics, and fail-safe devices, plus the confidentiality / integrity / availability goals, home-network habits, reverse engineering, two-factor identification, and identity theft.",
+          "For requirement 3(b), choose three programmed devices you rely on. They can come from any of these lists. Say what the device's software helps it do.",
+        ],
+        tip: "Input, decision, output — the same pattern as your Code Lab projects.",
       },
     ],
     questions: [
-      { id: "3a.q1", req: "3a", prompt: "List five programming languages. For each one, name an industry that uses it and why it fits that job.", help: "Example format: Language — Industry — Reason", rows: 8 },
-      { id: "3b.q1", req: "3b", prompt: "Programmed device #1: What is it, and what does its code help it do?", rows: 3 },
-      { id: "3b.q2", req: "3b", prompt: "Programmed device #2: What is it, and what does its code help it do?", rows: 3 },
-      { id: "3b.q3", req: "3b", prompt: "Programmed device #3: What is it, and what does its code help it do?", rows: 3 },
+      {
+        id: "3a.q1",
+        req: "3a",
+        prompt:
+          "List five programming languages in use today. For each, name the industry or industries that use it most and why that language fits.",
+        help: "Use languages from the lesson. Format: Language — Industry — Reason.",
+        rows: 8,
+      },
+      {
+        id: "3b.q1",
+        req: "3b",
+        prompt:
+          "Programmed device #1 that you rely on: what is it, and what does its software help it do?",
+        rows: 3,
+      },
+      {
+        id: "3b.q2",
+        req: "3b",
+        prompt:
+          "Programmed device #2 that you rely on: what is it, and what does its software help it do?",
+        rows: 3,
+      },
+      {
+        id: "3b.q3",
+        req: "3b",
+        prompt:
+          "Programmed device #3 that you rely on: what is it, and what does its software help it do?",
+        rows: 3,
+      },
     ],
     signoffs: [],
   },
@@ -148,148 +354,408 @@ export const MODULES: Module[] = [
     id: "m4",
     number: 4,
     title: "Intellectual Property",
-    summary: "Who owns ideas and code, and how to respect software licenses.",
+    summary: "Copyright, patent, trademark, trade secret, licenses, and respecting software terms.",
     reqs: ["4a", "4b", "4c"],
     lesson: [
       {
-        title: "Four kinds of intellectual property",
+        title: "Creations you cannot hold",
+        trace: "P79 · Requirement 4(a)",
         body: [
-          "Intellectual property (IP) protects creations of the mind.",
-          "Copyright protects original creative works such as code, books, music and art. Patents protect new inventions or processes. Trademarks protect names, logos and slogans that identify a brand. Trade secrets are valuable information a company keeps private, like a secret recipe or algorithm.",
+          "Intellectual property covers creations you cannot pick up, such as ideas, plans, and designs. For a program, the value is in the programming, not in the disk or the download.",
+          "Four types protect computer programs: copyright, patent, trademark, and trade secret.",
         ],
       },
       {
-        title: "Licensing vs. owning",
+        title: "Copyright and patents",
+        trace: "P79–P82",
         body: [
-          "When you 'buy' most software, you usually do not own the code. You get a license — permission to use it under certain rules. The author keeps ownership.",
-          "Owning something means you control it. Licensing means you follow someone else's rules about copying, sharing or changing it.",
+          "Copyright protects one particular expression of an idea, not the idea itself. It applies automatically once the work is created and stored in a tangible form. A game's background art and its specific instructions can be protected, while someone else may still make a different game that feels similar, as long as they do not copy yours.",
+          "The Digital Millennium Copyright Act of 1998 penalizes attempts to get around copy protection.",
+          "A patent protects a useful, new process, machine, manufactured item, or composition of matter. You apply at the U.S. Patent and Trademark Office. An examiner checks that the invention is new and useful. The process is long and often needs a patent attorney or agent. A patent can stop others from making, using, selling, or importing the invention.",
         ],
       },
       {
-        title: "Free, open and commercial",
+        title: "Trademarks and trade secrets",
+        trace: "P82–P83",
         body: [
-          "Freeware costs nothing to use, but you usually cannot see or change its code. Open-source software shares its code and lets people study, change and share it, following its license. Commercial software is sold for money and has its own license terms.",
-          "Respecting licenses means not copying paid software for friends, giving credit when a license asks for it, and reading the rules before reusing someone's code.",
+          "A trademark is a word, phrase, symbol, sound, or color that tells buyers who the product comes from. Rights come from using it. ™ means someone claims the mark. ® means it is registered with the USPTO. A made-up game title is the pamphlet's kind of example.",
+          "A trade secret is information that is valuable because it stays secret, and the owner uses strong measures to keep it that way. It lasts only while it remains secret. Source code is a common example. Contracts such as nondisclosure agreements support that secrecy. A trade secret does not stop someone else who develops the same idea on their own.",
         ],
-        tip: "Scratch projects are shared under a license that lets others remix them — with credit!",
+      },
+      {
+        title: "Licensing is not the same as owning",
+        trace: "P84 · Requirement 4(b)",
+        body: [
+          "When a company sells software, it usually sells permission to use it. That permission is a license. It is closer to renting a bike than to buying the bike. The license's terms and conditions say what you may do.",
+          "Owning something means you control it. Licensing means you follow the owner's rules about copying, sharing, or changing it.",
+        ],
+      },
+      {
+        title: "Freeware, open source, commercial software, and piracy",
+        trace: "P84–P85, P90 · Requirement 4(c)",
+        body: [
+          "Freeware costs nothing, but it may limit who can use it or whether you may give it away. Shareware asks for a donation or a fee. A demo or trial stops after a time limit or locks features.",
+          "Open source is a kind of freeware that covers both the program you run and the source code. It can still have restrictions you must follow.",
+          "Commercial software is produced commercially and purchased for use.",
+          "Software piracy is using software without permission. A 2011 study from the Business Software Alliance reported a 42 percent global piracy rate and $63.4 billion in related losses. The FBI investigates piracy and publishes a warning seal.",
+          "A Scout is trustworthy. Use software you have paid for or that the license lets you use, and do not make copies for friends.",
+        ],
       },
     ],
     questions: [
-      { id: "4a.q1", req: "4a", prompt: "Explain the four types of intellectual property in your own words, with an example of each.", rows: 7 },
-      { id: "4b.q1", req: "4b", prompt: "What is the difference between licensing software and owning it?", rows: 4 },
-      { id: "4c.q1", req: "4c", prompt: "Compare freeware, open-source and commercial software. Give an example of each if you can.", rows: 5 },
-      { id: "4c.q2", req: "4c", prompt: "Why is it important to respect software licenses? Describe one way you will do that.", rows: 4 },
+      {
+        id: "4a.q1",
+        req: "4a",
+        prompt:
+          "Explain the four types of intellectual property used to protect computer programs. Give an example of each in your own words.",
+        rows: 7,
+      },
+      {
+        id: "4b.q1",
+        req: "4b",
+        prompt: "Describe the difference between licensing software and owning it.",
+        rows: 4,
+      },
+      {
+        id: "4c.q1",
+        req: "4c",
+        prompt:
+          "Describe the differences among freeware, open source, and commercial software. You may also say how shareware and a demo or trial fit in.",
+        rows: 5,
+      },
+      {
+        id: "4c.q2",
+        req: "4c",
+        prompt:
+          "Why is it important to respect the terms of use for each kind of software? How does software piracy break that trust?",
+        rows: 4,
+      },
     ],
-    signoffs: [{ id: "4.discussion", req: "4a-4c", label: "Discussed intellectual property and licensing with counselor" }],
+    signoffs: [
+      {
+        id: "4.discussion",
+        req: "4a-4c",
+        label: "Discussed intellectual property, licensing, and software terms with the counselor",
+      },
+    ],
   },
   {
     id: "m5",
     number: 5,
-    title: "Write Real Programs",
-    summary: "Modify and debug a Scratch project, then write programs in Python and Lua.",
-    reqs: ["5a", "5b", "5c", "5d"],
+    title: "Three Programs",
+    summary:
+      "Write, debug, demonstrate, and explain a Python program, a web program, and a SQL query.",
+    reqs: ["5a", "5b", "5c"],
     codeLab: true,
     lesson: [
       {
-        title: "Every program has three parts",
+        title: "Input, a decision, and output",
+        trace: "P3–P4, P27–P28 · Requirement 5",
         body: [
-          "Input is information the program receives — a key press, a typed number, a sensor reading.",
-          "Decisions are the choices the program makes, usually with 'if' statements: IF the score is above 10, THEN show 'You win!'.",
-          "Output is what the program does or shows — text on the screen, a sound, a sprite moving.",
+          "Each program for requirement 5 must take input, make a decision from that input, and produce output from the decision. Your counselor helps you choose the languages. For Troop 99 they are Python, HTML/CSS/JavaScript, and SQL.",
+          "You may modify a sample, including the starters in the Code Lab. A simulation is fine. If an AI chatbot writes some of the code, you still have to modify it, debug it, demonstrate it, and explain it.",
+          "Before you code: write the requirements, then a design such as a flowchart or pseudocode. Coding comes third.",
         ],
       },
       {
-        title: "Debugging is detective work",
+        title: "Languages, tools, and bugs",
+        trace: "P17, P28–P31, P36, P90",
         body: [
-          "A bug is a mistake that makes a program behave differently than you expected. Debugging means finding and fixing it.",
-          "Good debuggers: (1) describe what SHOULD happen, (2) describe what DOES happen, (3) change one thing at a time, and (4) test again.",
+          "A development environment is the set of tools you use to write, test, and debug. The Code Lab is your environment for these three languages. Debugging means finding and removing errors.",
+          "Python and JavaScript are interpreted: they run without a separate compile step you start yourself. SQL runs when you ask the database a question. A compiled language, by contrast, is translated to machine code first.",
+          "Structured programs use loops and if/then or while decisions, not only a straight list of steps. A for, while, or repeat loop should end. An infinite loop can freeze the program. Use Stop in the Python lab if that happens.",
+          "A reliable debug habit: write what you expected, what actually happened, what you changed, and whether the change worked. Change one thing at a time.",
         ],
-        tip: "Write down your bug hunt as you go — you'll explain it to your counselor.",
+        tip: "The counselor signs the demonstration only after seeing the program run. Saving a draft does not complete the requirement.",
       },
       {
-        title: "Three languages, three environments",
+        title: "Your three projects",
+        trace: "P37, P52, P54, P66, P69",
         body: [
-          "5a — Scratch: a block-based environment. You will change a sample project, fix a bug, and show it working.",
-          "5b — Python: a typed language used in science and education. You will write a small working program.",
-          "5c — Lua: a lightweight language used in game development. You will write a different working program.",
-          "Open the Code Lab to edit the starter samples. Your drafts and debugging notes save automatically. Your counselor checks off each demonstration in person — the app never marks a demo complete for you.",
+          "5(a) Python. The starter, Campout Packing Helper, reads tonight's low temperature and chooses a packing list. Python is a readable scripting language used in science and engineering. The debug challenge is a patrol dues tracker, the kind of small business program the pamphlet describes.",
+          "5(b) HTML, CSS, and JavaScript. HTML structures the page, CSS sets the look, and JavaScript reads the form and decides what sentence to show. The starter converts Fahrenheit and picks a message, in the spirit of the pamphlet's web example. The debug challenge is a traffic-light helper.",
+          "5(c) SQL. SQL is the query language for a relational database, and it runs when someone interacts with that data. Your input is the filter or the comparison you write, the decision is a WHERE, CASE WHEN, or HAVING clause, and the output is the result table. The starter reports who still owes dues. The debug challenge counts badges per patrol. Your counselor chose SQL for this requirement.",
+          "Open the Code Lab to run each one. Explain each program in the questions below: how it reads input, how it decides, and how the output follows.",
         ],
       },
     ],
     questions: [
-      { id: "5a.q1", req: "5a", prompt: "Scratch: What change did you make to the sample program, and what bug did you find and fix?", help: "Also fill in the debugging notes in the Code Lab.", rows: 5 },
-      { id: "5b.q1", req: "5b", prompt: "Python: What does your program do? Which industry might use a program like this?", rows: 4 },
-      { id: "5c.q1", req: "5c", prompt: "Lua: What does your program do? Which industry might use a program like this?", rows: 4 },
-      { id: "5d.q1", req: "5d", prompt: "Scratch program: Explain its input, decisions and output.", rows: 4 },
-      { id: "5d.q2", req: "5d", prompt: "Python program: Explain its input, decisions and output.", rows: 4 },
-      { id: "5d.q3", req: "5d", prompt: "Lua program: Explain its input, decisions and output.", rows: 4 },
+      {
+        id: "5a.q1",
+        req: "5a",
+        prompt: "Python: What did you write or change, and what bug did you find and fix?",
+        help: "Use the Code Lab notes for the expected result, what happened, what you changed, and whether it worked.",
+        rows: 5,
+      },
+      {
+        id: "5d.q1",
+        req: "5a",
+        prompt:
+          "Python program: Explain how it processes input, makes decisions, and produces output.",
+        rows: 4,
+      },
+      {
+        id: "5b.q1",
+        req: "5b",
+        prompt:
+          "HTML, CSS, and JavaScript: What did you write or change, and what bug did you find and fix?",
+        help: "Use the Code Lab notes for the expected result, what happened, what you changed, and whether it worked.",
+        rows: 5,
+      },
+      {
+        id: "5d.q2",
+        req: "5b",
+        prompt:
+          "Web program: Explain how it processes input, makes decisions, and produces output.",
+        rows: 4,
+      },
+      {
+        id: "5c.q1",
+        req: "5c",
+        prompt: "SQL: What did you write or change, and what bug did you find and fix?",
+        help: "Say which part of the query is the input, which clause makes the decision, and what the result table shows.",
+        rows: 5,
+      },
+      {
+        id: "5d.q3",
+        req: "5c",
+        prompt:
+          "SQL program: Explain how it processes input, makes decisions, and produces output.",
+        rows: 4,
+      },
     ],
     signoffs: [
-      { id: "5a.demo", req: "5a", label: "Demonstrated modified & debugged Scratch program" },
-      { id: "5b.demo", req: "5b", label: "Demonstrated working Python program" },
-      { id: "5c.demo", req: "5c", label: "Demonstrated working Lua program" },
-      { id: "5d.explain", req: "5d", label: "Explained input, decisions and output for all three programs" },
+      {
+        id: "5a.demo",
+        req: "5a",
+        label:
+          "Scout demonstrated the Python program and explained how it uses input, decisions, and output",
+      },
+      {
+        id: "5b.demo",
+        req: "5b",
+        label:
+          "Scout demonstrated the HTML/CSS/JavaScript program and explained how it uses input, decisions, and output",
+      },
+      {
+        id: "5c.demo",
+        req: "5c",
+        label:
+          "Scout demonstrated the SQL program and explained how it uses input, decisions, and output",
+      },
     ],
   },
   {
     id: "m6",
     number: 6,
-    title: "Careers in Programming",
-    summary: "Explore jobs that use code and plan a path toward one.",
+    title: "Careers",
+    summary:
+      "Do one: research a programming-related career, or plan a hobby or healthy lifestyle that uses these skills.",
     reqs: ["6"],
     lesson: [
       {
-        title: "Programming is part of many jobs",
+        title: "What the work asks of you",
+        trace: "P76–P77 · Requirement 6",
         body: [
-          "Software developers build apps and websites, but many other careers use programming too: game designers, data scientists, robotics engineers, cybersecurity analysts, scientists, animators, and even farmers using smart equipment.",
+          "People who program lean on logical thinking, problem solving, patience, creativity, communication, teamwork, and the ability to work alone. The field keeps changing, so learning does not stop.",
+          "Education can be self-taught, an online course, guidebooks, home study, and lots of practice. A merit badge counselor or a school guidance counselor can help you find training and experience that fit.",
+          "Programming jobs exist in many places. Experience is the biggest factor. You can make programming the career, or use it as a tool inside another field.",
         ],
       },
       {
-        title: "How people get there",
+        title: "Places the pamphlet names",
+        trace: "P34, P45, P47, P57, P59, P67, P71, P74",
         body: [
-          "Paths include college degrees in computer science or engineering, technical schools, coding bootcamps, military training, apprenticeships, and teaching yourself with projects.",
-          "Experience matters: building projects, joining clubs or competitions, and internships all count.",
+          "Career areas discussed around the pamphlet include mobile apps, robotics, animation, entertainment (games, movies, and television), engineering, and security or identity protection.",
+          "Requirement 6 says do ONE option. Option (a) is a career study. Option (b) is a hobby or a healthy lifestyle that uses what you learned. Robotics competitions are one hobby the pamphlet describes.",
+          "For option (a), with a parent or guardian's permission, you may search the internet or a library, interview a professional, or visit a workplace. Cover training and education, costs, job prospects, salary, job duties, and how someone advances. Also say what makes the work interesting.",
+          "For option (b), find out what training you would need, what it costs, and which organizations support it. Then set short-term and long-term goals.",
         ],
-        tip: "Interview an adult who programs at work — ask what a normal day looks like.",
+        tip: "Answer only the option you choose. Your counselor reviews that option, not both.",
       },
     ],
     questions: [
-      { id: "6.q1", req: "6", prompt: "Career #1: What is it and how does it use programming?", rows: 3 },
-      { id: "6.q2", req: "6", prompt: "Career #2: What is it and how does it use programming?", rows: 3 },
-      { id: "6.q3", req: "6", prompt: "Career #3: What is it and how does it use programming?", rows: 3 },
-      { id: "6.q4", req: "6", prompt: "Choose one of the three. What education, training and experience would you need?", rows: 5 },
-      { id: "6.q5", req: "6", prompt: "Why does this career interest you?", rows: 4 },
+      {
+        id: "6.choice",
+        req: "6",
+        prompt: "Requirement 6 says to do ONE of the following. Which option are you completing?",
+        choices: [
+          { value: "6a", label: "6(a) Research one career related to this merit badge" },
+          { value: "6b", label: "6(b) Plan a hobby or healthy lifestyle that uses these skills" },
+        ],
+      },
+      {
+        id: "6a.career",
+        option: "6a",
+        req: "6a",
+        prompt:
+          "Which career did you research, and how did you learn about it (internet or library search, an interview, or a visit)? Say that you had a parent or guardian's permission if you went online or met someone.",
+        rows: 4,
+      },
+      {
+        id: "6.q4",
+        option: "6a",
+        req: "6a",
+        prompt: "What training and education does this career need?",
+        rows: 4,
+      },
+      {
+        id: "6a.costs",
+        option: "6a",
+        req: "6a",
+        prompt: "What costs are involved in that training or education?",
+        rows: 3,
+      },
+      {
+        id: "6a.prospects",
+        option: "6a",
+        req: "6a",
+        prompt: "What did you learn about job prospects?",
+        rows: 3,
+      },
+      {
+        id: "6a.salary",
+        option: "6a",
+        req: "6a",
+        prompt: "What did you learn about salary or pay?",
+        rows: 3,
+      },
+      {
+        id: "6a.duties",
+        option: "6a",
+        req: "6a",
+        prompt: "What are the main job duties?",
+        rows: 4,
+      },
+      {
+        id: "6a.advancement",
+        option: "6a",
+        req: "6a",
+        prompt: "How can someone advance in this career?",
+        rows: 3,
+      },
+      {
+        id: "6.q5",
+        option: "6a",
+        req: "6a",
+        prompt: "What about this profession might make it an interesting career for you?",
+        rows: 4,
+      },
+      {
+        id: "6b.activity",
+        option: "6b",
+        req: "6b",
+        prompt:
+          "What hobby or healthy lifestyle would you use your programming knowledge and skills for?",
+        rows: 4,
+      },
+      {
+        id: "6b.training",
+        option: "6b",
+        req: "6b",
+        prompt: "What training would you need?",
+        rows: 3,
+      },
+      {
+        id: "6b.expenses",
+        option: "6b",
+        req: "6b",
+        prompt: "What expenses should you plan for?",
+        rows: 3,
+      },
+      {
+        id: "6b.orgs",
+        option: "6b",
+        req: "6b",
+        prompt: "Which organizations promote or support this hobby or lifestyle?",
+        rows: 3,
+      },
+      {
+        id: "6b.goals",
+        option: "6b",
+        req: "6b",
+        prompt: "What short-term and long-term goals might you set if you pursued this?",
+        rows: 4,
+      },
     ],
-    signoffs: [{ id: "6.discussion", req: "6", label: "Discussed career research with counselor" }],
+    signoffs: [
+      {
+        id: "6.discussion",
+        req: "6",
+        label:
+          "Discussed either the career research (6a) or the hobby / healthy-lifestyle plan (6b)",
+      },
+    ],
   },
 ];
 
-export const ALL_QUESTIONS = MODULES.flatMap((m) => m.questions.map((q) => ({ ...q, moduleId: m.id })));
-export const ALL_SIGNOFFS = MODULES.flatMap((m) => m.signoffs.map((s) => ({ ...s, moduleId: m.id })));
+export const ALL_QUESTIONS = MODULES.flatMap((m) =>
+  m.questions.map((q) => ({ ...q, moduleId: m.id })),
+);
+export const ALL_SIGNOFFS = MODULES.flatMap((m) =>
+  m.signoffs.map((s) => ({ ...s, moduleId: m.id })),
+);
+
+/** Answers kept in the database after prompts were retired. Counselors can still read them. */
+export const RETIRED_QUESTION_IDS = ["6.q1", "6.q2", "6.q3"] as const;
 
 export function getModule(id: string) {
   return MODULES.find((m) => m.id === id);
 }
 
+export function questionById(id: string) {
+  return ALL_QUESTIONS.find((q) => q.id === id);
+}
+
 export type ResponseStatus = "draft" | "submitted" | "returned" | "approved";
-export type ModuleStatus = "not_started" | "in_progress" | "submitted" | "needs_revision" | "complete";
+export type ModuleStatus =
+  "not_started" | "in_progress" | "submitted" | "needs_revision" | "complete";
+
+export type ResponseSnapshot = { question_id: string; status: ResponseStatus; answer: string };
+
+/** Requirement 6 is "do one." Only 6a or 6b is a real choice. */
+export function requirement6Choice(
+  responses: { question_id: string; answer: string }[],
+): "6a" | "6b" | null {
+  const raw = responses.find((r) => r.question_id === "6.choice")?.answer.trim();
+  if (raw === "6a" || raw === "6b") return raw;
+  return null;
+}
+
+/** Questions that count toward completion. For module 6, that is the choice plus the chosen option. */
+export function activeQuestions(
+  mod: Module,
+  responses: { question_id: string; answer: string }[],
+): Question[] {
+  if (mod.id !== "m6") return mod.questions;
+  const choice = requirement6Choice(responses);
+  return mod.questions.filter((q) => !q.option || q.option === choice);
+}
 
 /**
- * A module is complete only when every question is approved by the counselor AND every
+ * A module is complete only when every active question is approved by the counselor AND every
  * required counselor sign-off exists. Nothing is ever auto-completed from scout activity.
+ * Requirement 6 counts only the option the Scout chose.
  */
 export function moduleStatus(
   mod: Module,
-  responses: { question_id: string; status: ResponseStatus; answer: string }[],
+  responses: ResponseSnapshot[],
   signoffIds: Set<string>,
 ): ModuleStatus {
+  if (mod.id === "m6" && requirement6Choice(responses) === null) {
+    const choice = responses.find((r) => r.question_id === "6.choice");
+    if (choice?.status === "returned") return "needs_revision";
+    if (choice && choice.answer.trim().length > 0) return "in_progress";
+    return "not_started";
+  }
   const byQ = new Map(responses.map((r) => [r.question_id, r]));
-  const rs = mod.questions.map((q) => byQ.get(q.id));
+  const rs = activeQuestions(mod, responses).map((q) => byQ.get(q.id));
   if (rs.some((r) => r?.status === "returned")) return "needs_revision";
   const allApproved = rs.every((r) => r?.status === "approved");
   const allSigned = mod.signoffs.every((s) => signoffIds.has(s.id));
   if (allApproved && allSigned) return "complete";
-  if (rs.every((r) => r && (r.status === "submitted" || r.status === "approved"))) return "submitted";
+  if (rs.every((r) => r && (r.status === "submitted" || r.status === "approved")))
+    return "submitted";
   if (rs.some((r) => r && r.answer.trim().length > 0)) return "in_progress";
   return "not_started";
 }
@@ -301,4 +767,3 @@ export const STATUS_LABEL: Record<ModuleStatus, string> = {
   needs_revision: "Needs revision",
   complete: "Complete",
 };
-
