@@ -15,7 +15,9 @@ ScoutCode AI is a web-based learning experience designed to guide Scouts through
 - **Saved code drafts** for programming practice.
 - **Supabase-backed authentication and data storage**.
 
-> **Development status:** The deployed app and backend require further validation. The Code Lab still uses a Scratch placeholder; live code execution, AI tutoring, planned language updates, and printable workbook PDF export are not yet implemented. Completing the app does not automatically award a merit badge; Scouts must demonstrate requirements to an approved counselor.
+> **Development status:** Lessons follow the 2025 Programming merit badge requirements and pamphlet, in original wording. The Code Lab runs Python (Pyodide from a pinned CDN, inside a browser worker), HTML/CSS/JavaScript (sandboxed preview), and SQL (sql.js 1.17.0 files in `public/sql/`). No Scout code runs on the server. AI tutoring stays off. A third-party workbook PDF is not generated; counselors can print the review page. Completing the app does not award a merit badge; a counselor signs off in person.
+
+Pyodide is loaded in the browser from `https://cdn.jsdelivr.net/pyodide/v314.0.8/full/` and is not part of the Cloudflare Worker bundle. sql.js is MIT-licensed; its license is in `public/sql/LICENSE`.
 
 ## Homepage screenshot
 

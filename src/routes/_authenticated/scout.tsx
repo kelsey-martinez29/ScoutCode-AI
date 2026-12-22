@@ -10,7 +10,12 @@ export const Route = createFileRoute("/_authenticated/scout")({
     if (role === "counselor") throw redirect({ to: "/counselor" });
     if (role !== "scout") throw redirect({ to: "/auth" });
   },
-  head: () => ({ meta: [{ title: "My badge — ScoutCode AI" }, { name: "description", content: "Your Programming merit badge progress." }] }),
+  head: () => ({
+    meta: [
+      { title: "My badge — ScoutCode AI" },
+      { name: "description", content: "Your Programming merit badge progress." },
+    ],
+  }),
   component: ScoutLayout,
 });
 
@@ -22,10 +27,17 @@ function ScoutLayout() {
       <AppHeader
         home="/scout"
         who={s ? `${s.first_name} ${s.last_initial}.${s.is_demo ? " · FICTIONAL DEMO" : ""}` : ""}
-        nav={<><NavLink to="/scout">My modules</NavLink><NavLink to="/scout/lab">Code Lab</NavLink></>}
+        nav={
+          <>
+            <NavLink to="/scout">My modules</NavLink>
+            <NavLink to="/scout/start">Start</NavLink>
+            <NavLink to="/scout/lab">Code Lab</NavLink>
+            <NavLink to="/scout/glossary">Glossary</NavLink>
+            <NavLink to="/scout/resources">Resources</NavLink>
+          </>
+        }
       />
       <Outlet />
     </div>
   );
 }
-
