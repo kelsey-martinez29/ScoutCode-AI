@@ -21,9 +21,7 @@ Pyodide is loaded in the browser from `https://cdn.jsdelivr.net/pyodide/v314.0.8
 
 ## Homepage screenshot
 
-A verified screenshot of the deployed homepage has not yet been added. Add a real capture as `docs/images/homepage.png` and replace this note with:
-
-`![ScoutCode AI homepage](docs/images/homepage.png)`
+![ScoutCode AI homepage](docs/images/homepage.png)
 
 ## Technology
 
@@ -57,4 +55,4 @@ The correct Supabase schema, policies, and account setup must be configured befo
 
 ## Development approach
 
-Created with AI-assisted development and iterated to support learning, workbook completion, and counselor workflows.
+Kelsey directs the product and tests it, using AI-assisted development. The 2025 merit badge curriculum and the in-browser Python, web, and SQL Code Lab were built with **Grok Build**.
