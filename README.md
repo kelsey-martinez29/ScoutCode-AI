@@ -19,9 +19,21 @@ ScoutCode AI is a web-based learning experience designed to guide Scouts through
 
 Pyodide is loaded in the browser from `https://cdn.jsdelivr.net/pyodide/v314.0.8/full/` and is not part of the Cloudflare Worker bundle. sql.js is MIT-licensed; its license is in `public/sql/LICENSE`.
 
-## Homepage screenshot
+## Screenshots
 
 ![ScoutCode AI homepage](docs/images/homepage.png)
+The public homepage, signed out.
+
+![Scout dashboard](docs/images/dashboard.png)
+The Scout module list after sign-in.
+
+![Lesson module](docs/images/lesson.png)
+A lesson card from Module 1, Safety.
+
+![Code Lab](docs/images/code-lab.png)
+The Code Lab after running a short Python program.
+
+Signed-in screens were captured from a local run with example data.
 
 ## Technology
 
