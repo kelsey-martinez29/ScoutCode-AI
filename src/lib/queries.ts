@@ -38,15 +38,27 @@ export const rosterQuery = queryOptions({
       .order("created_at");
     if (sc.error) throw sc.error;
     const ids = (sc.data ?? []).map((s) => s.id);
-    if (ids.length === 0) return { scouts: [], responses: [], signoffs: [] };
-    const [r, so] = await Promise.all([
+    if (ids.length === 0)
+      return { scouts: [], responses: [], signoffs: [], drafts: [], progress: [] };
+    const [r, so, d, p] = await Promise.all([
       supabase
         .from("responses")
         .select("scout_id, question_id, status, answer, updated_at")
         .in("scout_id", ids),
       supabase.from("signoffs").select("scout_id, requirement").in("scout_id", ids),
+      supabase.from("code_drafts").select("scout_id, updated_at").in("scout_id", ids),
+      supabase
+        .from("lesson_progress")
+        .select("scout_id, module_id, step, updated_at")
+        .in("scout_id", ids),
     ]);
-    for (const x of [r, so]) if (x.error) throw x.error;
-    return { scouts: sc.data!, responses: r.data!, signoffs: so.data! };
+    for (const x of [r, so, d, p]) if (x.error) throw x.error;
+    return {
+      scouts: sc.data!,
+      responses: r.data!,
+      signoffs: so.data!,
+      drafts: d.data!,
+      progress: p.data!,
+    };
   },
 });

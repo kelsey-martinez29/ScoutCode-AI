@@ -27,6 +27,8 @@ import {
   setScoutActive,
 } from "@/lib/roster.functions";
 import { formatScoutInitials, formatScoutLabel } from "@/lib/scout-identity";
+import { LastActive } from "@/components/LastActive";
+import { currentLessonLabel, lastActivityAt } from "@/lib/scout-activity";
 
 export const Route = createFileRoute("/_authenticated/counselor/")({ component: Roster });
 
@@ -172,76 +174,98 @@ function Roster() {
           you can tell Scouts with the same initials apart.
         </p>
       </form>
-      <table className="card-paper w-full text-left">
-        <thead>
-          <tr className="border-b">
-            {["Scout", "Account", ...MODULES.map((m) => `M${m.number}`), "Answered", ""].map(
-              (h) => (
+      <div className="overflow-x-auto">
+        <table className="card-paper w-full text-left">
+          <thead>
+            <tr className="border-b">
+              {[
+                "Scout",
+                "Account",
+                "Last active",
+                "Current page",
+                ...MODULES.map((m) => `M${m.number}`),
+                "Answered",
+                "",
+              ].map((h) => (
                 <th key={h} className="p-3">
                   {h}
                 </th>
-              ),
-            )}
-          </tr>
-        </thead>
-        <tbody>
-          {q.data.scouts.map((s) => {
-            const rs = q.data!.responses.filter((r) => r.scout_id === s.id) as never[];
-            const so = new Set(
-              q.data!.signoffs.filter((x) => x.scout_id === s.id).map((x) => x.requirement),
-            );
-            return (
-              <tr key={s.id} className="border-b">
-                <td className="p-3 font-bold">
-                  {formatScoutInitials(s)}{" "}
-                  {s.is_demo && <span className="text-xs text-amber-foreground">FICTIONAL</span>}
-                  {!s.active && " (disabled)"}
-                </td>
-                <td className="p-3 font-mono text-sm">{s.account_id}</td>
-                {MODULES.map((m) => {
-                  const st = moduleStatus(m, rs, so);
-                  return (
-                    <td key={m.id} className="p-2">
-                      <StatusPill status={st} label={STATUS_LABEL[st]} />
-                    </td>
-                  );
-                })}
-                <td className="p-3">
-                  {(rs as { answer: string }[]).filter((r) => r.answer.trim()).length}/
-                  {ALL_QUESTIONS.length}
-                </td>
-                <td className="flex flex-wrap gap-2 p-3">
-                  <Button asChild size="sm">
-                    <Link to="/counselor/scout/$scoutId" params={{ scoutId: s.id }}>
-                      Review
-                    </Link>
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="outline"
-                    onClick={() =>
-                      confirm("Issue a new PIN? The old one stops working.") &&
-                      run(reset({ data: { scoutId: s.id } }))
-                    }
-                  >
-                    Reset PIN
-                  </Button>
-                  <Button
-                    size="sm"
-                    variant="ghost"
-                    onClick={() => run(active({ data: { scoutId: s.id, active: !s.active } }))}
-                  >
-                    {s.active ? "Disable" : "Enable"}
-                  </Button>
-                  <Button size="sm" variant="destructive" onClick={() => setPendingDelete(s)}>
-                    Delete
-                  </Button>
-                </td>
-              </tr>
-            );
-          })}
-        </tbody>
-      </table>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {q.data.scouts.map((s) => {
+              const rs = q.data!.responses.filter((r) => r.scout_id === s.id) as never[];
+              const so = new Set(
+                q.data!.signoffs.filter((x) => x.scout_id === s.id).map((x) => x.requirement),
+              );
+              const lastActive = lastActivityAt(
+                s.id,
+                q.data!.responses,
+                q.data!.drafts,
+                q.data!.progress,
+              );
+              const currentPage = currentLessonLabel(
+                q.data!.progress.filter((row) => row.scout_id === s.id),
+                q.data!.responses.filter((row) => row.scout_id === s.id),
+              );
+              return (
+                <tr key={s.id} className="border-b">
+                  <td className="p-3 font-bold">
+                    {formatScoutInitials(s)}{" "}
+                    {s.is_demo && <span className="text-xs text-amber-foreground">FICTIONAL</span>}
+                    {!s.active && " (disabled)"}
+                  </td>
+                  <td className="p-3 font-mono text-sm">{s.account_id}</td>
+                  <td className="p-3 text-sm whitespace-nowrap">
+                    <LastActive at={lastActive} />
+                  </td>
+                  <td className="max-w-56 p-3 text-sm">{currentPage}</td>
+                  {MODULES.map((m) => {
+                    const st = moduleStatus(m, rs, so);
+                    return (
+                      <td key={m.id} className="p-2">
+                        <StatusPill status={st} label={STATUS_LABEL[st]} />
+                      </td>
+                    );
+                  })}
+                  <td className="p-3">
+                    {(rs as { answer: string }[]).filter((r) => r.answer.trim()).length}/
+                    {ALL_QUESTIONS.length}
+                  </td>
+                  <td className="flex flex-wrap gap-2 p-3">
+                    <Button asChild size="sm">
+                      <Link to="/counselor/scout/$scoutId" params={{ scoutId: s.id }}>
+                        Review
+                      </Link>
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="outline"
+                      onClick={() =>
+                        confirm("Issue a new PIN? The old one stops working.") &&
+                        run(reset({ data: { scoutId: s.id } }))
+                      }
+                    >
+                      Reset PIN
+                    </Button>
+                    <Button
+                      size="sm"
+                      variant="ghost"
+                      onClick={() => run(active({ data: { scoutId: s.id, active: !s.active } }))}
+                    >
+                      {s.active ? "Disable" : "Enable"}
+                    </Button>
+                    <Button size="sm" variant="destructive" onClick={() => setPendingDelete(s)}>
+                      Delete
+                    </Button>
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
       <AlertDialog open={!!pendingDelete} onOpenChange={(open) => !open && setPendingDelete(null)}>
         <AlertDialogContent>
           <AlertDialogHeader>

@@ -17,6 +17,13 @@ import {
 import { OPTIONAL_LABS, REQUIREMENT_LABS, formatStoredDraft } from "@/lib/curriculum/starters";
 import { scoutWorkQuery } from "@/lib/queries";
 import { formatScoutInitials } from "@/lib/scout-identity";
+import { LastActive } from "@/components/LastActive";
+import {
+  currentLessonLabel,
+  formatLessonPosition,
+  lastActivityAt,
+  progressForModule,
+} from "@/lib/scout-activity";
 import type { Tables } from "@/integrations/supabase/types";
 
 export const Route = createFileRoute("/_authenticated/counselor/scout/$scoutId")({
@@ -49,6 +56,13 @@ function Review() {
   if (!work.data || !scout.data) return <p className="p-10">Loading…</p>;
   const s = scout.data;
   const signed = new Map(work.data.signoffs.map((x) => [x.requirement, x]));
+  const lastActive = lastActivityAt(
+    scoutId,
+    work.data.responses,
+    work.data.drafts,
+    work.data.progress,
+  );
+  const currentPage = currentLessonLabel(work.data.progress, work.data.responses);
   async function toggle(id: string, on: boolean) {
     const r = on
       ? await supabase.from("signoffs").insert({ scout_id: scoutId, requirement: id })
@@ -66,6 +80,14 @@ function Review() {
           <Printer /> Print / Save as PDF report
         </Button>
       </div>
+      <div className="no-print card-paper space-y-1 p-4">
+        <p>
+          <strong>Last active:</strong> <LastActive at={lastActive} />
+        </p>
+        <p>
+          <strong>Current page:</strong> {currentPage}
+        </p>
+      </div>
       <div className="hidden print:block">
         <h1 className="text-2xl font-bold">Programming Merit Badge — Progress & Evidence Report</h1>
         <p>
@@ -78,12 +100,18 @@ function Review() {
         const active = new Set(activeQuestions(m, work.data!.responses).map((q) => q.id));
         const choice = m.id === "m6" ? requirement6Choice(work.data!.responses) : null;
         const legacyExplain = m.id === "m5" ? signed.get("5d.explain") : undefined;
+        const opened = progressForModule(work.data!.progress, m.id);
         return (
           <section key={m.id} className="card-paper space-y-4 p-6">
             <h2 className="text-2xl font-bold">
               {m.number}. {m.title}{" "}
               <span className="text-base text-muted-foreground">({m.reqs.join(", ")})</span>
             </h2>
+            {opened && (
+              <p className="no-print text-sm text-muted-foreground">
+                Current page: {formatLessonPosition(m.id, opened.step, work.data!.responses)}
+              </p>
+            )}
             {m.id === "m6" && (
               <p className="text-sm text-muted-foreground">
                 {choice
