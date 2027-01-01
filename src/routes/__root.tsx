@@ -12,6 +12,8 @@ import { useEffect, type ReactNode } from "react";
 import { Toaster } from "@/components/ui/sonner";
 import { supabase } from "@/integrations/supabase/client";
 import { IdleSignOut } from "@/components/IdleSignOut";
+import { ArtPicture } from "@/components/art/ArtPicture";
+import { ScrollHeading } from "@/components/art/ScrollHeading";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
@@ -20,6 +22,13 @@ function NotFoundComponent() {
   return (
       <div className="flex min-h-screen items-center justify-center px-4">
         <div className="card-paper max-w-md p-8 text-center">
+          <ArtPicture
+            name="scoutmaster-hiker"
+            alt=""
+            decorative
+            imgClassName="not-found-art"
+          />
+          <ScrollHeading className="mb-4">Lost trail</ScrollHeading>
           <h1 className="text-7xl font-bold text-foreground">404</h1>
           <h2 className="mt-4 text-xl font-semibold text-foreground">Page not found</h2>
           <p className="mt-2 text-sm text-muted-foreground">
@@ -48,6 +57,7 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
   return (
     <div className="flex min-h-screen items-center justify-center px-4">
       <div className="card-paper max-w-md p-8 text-center">
+        <ArtPicture name="lantern" alt="" decorative imgClassName="not-found-art" />
         <h1 className="text-xl font-semibold tracking-tight text-foreground">
           This page didn't load
         </h1>
@@ -84,8 +94,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "ScoutCode AI — Troop 99 Programming Merit Badge" },
-      { name: "description", content: "Troop 99's independent learning tool for the Programming merit badge." },
+      { title: "ScoutCode AI — Programming Merit Badge trail" },
+      { name: "description", content: "An independent learning tool for the Programming merit badge." },
       { name: "robots", content: "noindex, nofollow" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary" },

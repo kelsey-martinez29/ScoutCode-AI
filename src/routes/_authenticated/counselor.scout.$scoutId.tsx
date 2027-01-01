@@ -25,6 +25,7 @@ import {
   progressForModule,
 } from "@/lib/scout-activity";
 import type { Tables } from "@/integrations/supabase/types";
+import { ScrollHeading } from "@/components/art/ScrollHeading";
 
 export const Route = createFileRoute("/_authenticated/counselor/scout/$scoutId")({
   component: Review,
@@ -72,7 +73,7 @@ function Review() {
   }
   return (
     <main className="mx-auto max-w-5xl space-y-8 px-4 py-10 sm:px-8">
-      <p className="section-rule no-print">Review trail</p>
+      <ScrollHeading className="no-print">Review trail</ScrollHeading>
       <div className="no-print flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
         <h1 className="text-4xl font-bold">
           {formatScoutInitials(s)} {s.account_id} {s.is_demo && "(FICTIONAL DEMO)"}
@@ -93,7 +94,7 @@ function Review() {
         <h1 className="text-2xl font-bold">Programming Merit Badge — Progress & Evidence Report</h1>
         <p>
           {formatScoutInitials(s)} · {s.account_id} · Generated {new Date().toLocaleDateString()}.
-          Independent troop tool; not an official Scouting America document. Contains only the
+          Independent learning tool; not an official Scouting America document. Contains only the
           Scout's saved answers and counselor-recorded verifications.
         </p>
       </div>

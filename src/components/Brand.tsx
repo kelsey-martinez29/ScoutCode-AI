@@ -7,7 +7,7 @@ export function Brand({ to = "/" }: { to?: "/" | "/scout" | "/counselor" }) {
       <ScoutCodeCrest className="size-11 shrink-0" />
       <span className="leading-tight">
         <span className="block font-display text-lg font-bold tracking-wide">ScoutCode AI</span>
-        <span className="block text-xs opacity-80">Troop 99 · Programming Merit Badge</span>
+        <span className="block text-xs opacity-80">Programming Merit Badge trail</span>
       </span>
     </Link>
   );
@@ -16,7 +16,7 @@ export function Brand({ to = "/" }: { to?: "/" | "/scout" | "/counselor" }) {
 export function Disclaimer() {
   return (
     <p className="text-xs text-muted-foreground">
-      An independent Troop 99 learning tool. Not an official Scouting America website or product. Lessons are
+      An independent learning tool. Not an official Scouting America website or product. Lessons are
       original and map to the Programming merit badge requirements; consult the official requirements and your
       counselor.
     </p>

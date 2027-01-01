@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { INTRO_SECTIONS, TEMPERATURE_COMPARE } from "@/lib/curriculum/reference";
+import { ScrollHeading } from "@/components/art/ScrollHeading";
 
 export const Route = createFileRoute("/_authenticated/scout/start")({
   head: () => ({
@@ -14,7 +15,7 @@ export const Route = createFileRoute("/_authenticated/scout/start")({
 function StartHere() {
   return (
     <main className="mx-auto max-w-4xl space-y-6 px-4 py-10 sm:px-8">
-      <p className="section-rule">Start here</p>
+      <ScrollHeading>Start here</ScrollHeading>
       <h1 className="text-4xl font-bold">The code behind the screen</h1>
       <p className="text-lg text-muted-foreground">
         Read this once, then work through the six modules. It is orientation for every requirement,

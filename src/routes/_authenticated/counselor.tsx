@@ -1,6 +1,7 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import { AppHeader, NavLink } from "@/components/AppHeader";
 import { SiteFooter } from "@/components/SiteFooter";
+import { CounselorTrailDecor } from "@/components/art/TrailDecor";
 import { getMyRole } from "@/lib/session";
 
 export const Route = createFileRoute("/_authenticated/counselor")({
@@ -27,6 +28,7 @@ export const Route = createFileRoute("/_authenticated/counselor")({
           </>
         }
       />
+      <CounselorTrailDecor />
       <div className="flex-1">
         <Outlet />
       </div>
