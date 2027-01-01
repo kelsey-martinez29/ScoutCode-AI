@@ -1,10 +1,16 @@
 # ScoutCode AI
 
-**Programming Merit Badge trail for Scouts and counselors**
+**Free, independent learning site for the Programming merit badge**
 
 [Open the deployed app](https://scoutcode-ai.kelseymartinez12.workers.dev)
 
-ScoutCode AI is a web-based learning experience designed to guide Scouts through Programming Merit Badge topics and keep their written workbook responses organized. Counselors from any troop can create their own account and manage only their own roster.
+ScoutCode AI is a free, independent learning site for the Scouting America Programming merit badge. It is not an official Scouting America product.
+
+Scouts work through six modules mapped 1:1 to the badge requirements, one question at a time. The in-browser Code Lab runs Python, JavaScript, and Lua. Module 5 teaches all three languages: each Scout writes, debugs, demonstrates, and explains a program in Python, JavaScript, and Lua.
+
+Counselors from any troop can sign up on their own. Each counselor can keep up to 15 Scouts, and each roster stays isolated. The site is privacy-first: Scouts are stored by initials only, with an optional middle initial. A Scout signs in by opening their counselor's roster link, tapping their initials, and entering a 4-digit PIN.
+
+Counselors do real sign-offs. The roster shows Last active and Current page. The look is a vintage map theme.
 
 An independent learning tool. Not an official Scouting America website or product.
 
@@ -40,13 +46,15 @@ Signed-in screens use fictional demo data only: Scout initials, never real names
 
 ## Features
 
-- **Six learning modules** organized around the badge coursework.
+- **Six modules** mapped 1:1 to the Programming merit badge requirements, one question at a time.
 - **Workbook responses** so Scouts can record answers as they learn.
-- **Scout and counselor views** with distinct workflows.
-- **Counselor roster management** for up to 15 Scouts per counselor.
+- **In-browser Code Lab** for Python, JavaScript, and Lua. Module 5 covers all three languages.
+- **Counselor self-signup** for any troop, with isolated rosters of up to 15 Scouts.
 - **Scout sign-in** with a counselor roster link, initials, and a 4-digit PIN.
+- **Counselor sign-offs**, with Last active and Current page on the roster.
+- **Privacy-first records**: Scouts are stored by initials only, with an optional middle initial.
+- **Vintage map theme** across the Scout and counselor pages.
 - **Saved code drafts** for programming practice.
-- **Supabase-backed authentication and data storage**.
 
 > **Development status:** Lessons follow the 2025 Programming merit badge requirements and pamphlet, in original wording. The Code Lab runs Python (Pyodide from a pinned CDN, inside a browser worker), standalone JavaScript (sandboxed worker), and Lua (wasmoon 1.16.0, WASM in `public/lua/`, inside a browser worker). Optional extra tabs still run HTML/CSS/JavaScript (sandboxed preview) and SQL (sql.js 1.17.0 files in `public/sql/`). No Scout code runs on the server. AI tutoring stays off. A third-party workbook PDF is not generated; counselors can print the review page. Completing the app does not award a merit badge; a counselor signs off in person.
 
@@ -55,22 +63,6 @@ Pyodide is loaded in the browser from `https://cdn.jsdelivr.net/pyodide/v314.0.8
 ## Privacy
 
 Counselors may store only a Scout's initials: first initial, optional middle initial, and last initial. The site displays those as `A.Q.` or `A.M.Q.`. Full names and other kid information are not collected. Internal account IDs remain the real key and stay visible to counselors so two Scouts with the same initials can be told apart.
-
-## Screenshots
-
-![ScoutCode AI homepage](docs/images/homepage.png)
-The public homepage, signed out.
-
-![Scout dashboard](docs/images/dashboard.png)
-The Scout module list after sign-in.
-
-![Lesson module](docs/images/lesson.png)
-A lesson card from Module 1, Safety.
-
-![Code Lab](docs/images/code-lab.png)
-The Code Lab after running a short Python program.
-
-Signed-in screens were captured from a local run with example data.
 
 ## Technology
 
