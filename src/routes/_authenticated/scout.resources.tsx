@@ -19,7 +19,7 @@ export const Route = createFileRoute("/_authenticated/scout/resources")({
 function ResourcesPage() {
   return (
     <main className="mx-auto max-w-4xl space-y-6 px-4 py-10 sm:px-8">
-      <p className="font-display font-bold text-forest">Programming resources</p>
+      <p className="section-rule">Programming resources</p>
       <h1 className="text-4xl font-bold">Where to look next</h1>
       <p className="rounded-xl bg-amber-soft p-4 text-amber-foreground">{PERMISSION_NOTE}</p>
       <section className="card-paper p-6">

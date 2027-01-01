@@ -1,0 +1,7 @@
+Atkinson Hyperlegible is licensed under the SIL Open Font License 1.1.
+Copyright 2020 Braille Institute of America, Inc.
+
+Zilla Slab is licensed under the SIL Open Font License 1.1.
+Copyright 2017 The Mozilla Foundation.
+
+Full license text: https://scripts.sil.org/OFL

@@ -18,11 +18,11 @@ export function CodeEditor({
   const numbers = Array.from({ length: lineCount }, (_, index) => index + 1).join("\n");
 
   return (
-    <div className="flex overflow-hidden border-t bg-card" style={{ minHeight }}>
+    <div className="campfire-pane flex overflow-hidden border-t border-brass/30" style={{ minHeight }}>
       <pre
         ref={gutterRef}
         aria-hidden
-        className="m-0 max-h-[520px] select-none overflow-hidden border-r bg-muted px-2 py-3 text-right font-mono text-xs leading-6 text-muted-foreground"
+        className="m-0 max-h-[520px] select-none overflow-hidden border-r border-brass/25 bg-[#1c1814] px-2 py-3 text-right font-mono text-xs leading-6 text-[#cbbba0]"
       >
         {numbers}
       </pre>
@@ -45,7 +45,7 @@ export function CodeEditor({
           onChange(next);
           requestAnimationFrame(() => target.setSelectionRange(start + 2, start + 2));
         }}
-        className="max-h-[520px] min-h-[240px] w-full resize-y bg-card p-3 font-mono text-[15px] leading-6 outline-none"
+        className="max-h-[520px] min-h-[240px] w-full resize-y bg-campfire p-3 font-mono text-[15px] leading-6 text-campfire-foreground caret-[#f3ead6] outline-none"
         style={{ minHeight }}
       />
     </div>

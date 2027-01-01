@@ -1,6 +1,7 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { AppHeader, NavLink } from "@/components/AppHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 import { getMyRole } from "@/lib/session";
 import { meQuery } from "@/lib/queries";
 import { formatScoutInitials } from "@/lib/scout-identity";
@@ -24,7 +25,7 @@ function ScoutLayout() {
   const { data } = useQuery(meQuery);
   const s = data?.scout;
   return (
-    <div className="min-h-screen">
+    <div className="flex min-h-screen flex-col">
       <AppHeader
         home="/scout"
         who={s ? `${formatScoutInitials(s)}${s.is_demo ? " · FICTIONAL DEMO" : ""}` : ""}
@@ -38,7 +39,10 @@ function ScoutLayout() {
           </>
         }
       />
-      <Outlet />
+      <div className="flex-1">
+        <Outlet />
+      </div>
+      <SiteFooter band />
     </div>
   );
 }

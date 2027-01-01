@@ -14,7 +14,7 @@ export const Route = createFileRoute("/_authenticated/scout/start")({
 function StartHere() {
   return (
     <main className="mx-auto max-w-4xl space-y-6 px-4 py-10 sm:px-8">
-      <p className="font-display font-bold text-forest">Start here</p>
+      <p className="section-rule">Start here</p>
       <h1 className="text-4xl font-bold">The code behind the screen</h1>
       <p className="text-lg text-muted-foreground">
         Read this once, then work through the six modules. It is orientation for every requirement,
@@ -44,7 +44,7 @@ function StartHere() {
           {TEMPERATURE_COMPARE.map((sample) => (
             <div key={sample.language}>
               <p className="font-bold">{sample.language}</p>
-              <pre className="mt-2 overflow-auto rounded-lg bg-muted p-3 font-mono text-sm">
+              <pre className="campfire-pane mt-2 overflow-auto rounded-sm p-3 font-mono text-sm">
                 {sample.code}
               </pre>
             </div>

@@ -215,7 +215,7 @@ export function ConsoleLab({
                   autoFocus
                   value={typed}
                   onChange={(event) => setTyped(event.target.value)}
-                  className="mt-1 w-full rounded-md border bg-background px-2 py-1 font-mono text-foreground"
+                  className="mt-1 w-full rounded-sm border border-brass/40 bg-[#1c1814] px-2 py-1 font-mono text-[#f3ead6]"
                 />
               </label>
               <Button type="submit" size="sm">

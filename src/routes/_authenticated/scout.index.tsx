@@ -37,8 +37,9 @@ function ScoutHome() {
   const totalA = MODULES.reduce((n, m) => n + answered(m.id), 0);
 
   return (
-    <main className="mx-auto max-w-7xl px-8 py-10">
-      <div className="mb-8 flex items-end justify-between gap-8">
+    <main className="mx-auto max-w-7xl px-4 py-10 sm:px-8">
+      <p className="section-rule mb-6">Trail map</p>
+      <div className="mb-8 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
         <div>
           <h1 className="text-4xl font-bold">
             Hi, {me.data.scout ? formatScoutInitials(me.data.scout) : "Scout"}!
@@ -47,7 +48,7 @@ function ScoutHome() {
             Pick up where you left off. Everything saves automatically.
           </p>
         </div>
-        <div className="w-80">
+        <div className="w-full md:w-80">
           <p className="mb-2 text-sm font-semibold">
             {totalA} of {totalQ} questions answered
           </p>
