@@ -165,9 +165,11 @@
   --sidebar-border: oklch(0.38 0.04 160);
   --sidebar-ring: oklch(0.62 0.08 80);
   --shadow-card: 0 1px 0 oklch(0.78 0.04 78), 0 10px 24px -16px oklch(0.29 0.04 66 / 0.35);
-  --gradient-hero: linear-gradient(165deg, oklch(0.29 0.043 165.2), oklch(0.359 0.058 159.7) 55%, oklch(0.32 0.05 140));
+  --gradient-hero: linear-gradient(165deg, oklch(0.29 0.043 165.2 / 0.72), oklch(0.359 0.058 159.7 / 0.62) 55%, oklch(0.32 0.05 140 / 0.7));
   --paper-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
-  --topo-lines: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='160' fill='none' stroke='%237a5a28' stroke-opacity='0.18' stroke-width='1'%3E%3Cpath d='M0 40c40-18 70 10 110-4s70-22 130 6'/%3E%3Cpath d='M0 70c36-14 78 12 118-2s74-18 122 8'/%3E%3Cpath d='M0 104c48-20 72 8 120-6s68-16 120 10'/%3E%3Cpath d='M0 132c30-10 80 8 130-4s70-14 110 6'/%3E%3C/svg%3E");
+  --map-wash: oklch(0.955 0.024 86 / 0.84);
+  --map-light: url("/art/map-texture-light.jpg");
+  --map-full: url("/art/map-texture.jpg");
 }
 
 .dark {
@@ -216,7 +218,8 @@
   --sidebar-border: oklch(1 0 0 / 10%);
   --sidebar-ring: oklch(0.68 0.07 155);
   --shadow-card: 0 8px 24px -12px oklch(0 0 0 / 0.5);
-  --gradient-hero: linear-gradient(165deg, oklch(0.2 0.03 160), oklch(0.28 0.04 150));
+  --gradient-hero: linear-gradient(165deg, oklch(0.2 0.03 160 / 0.78), oklch(0.28 0.04 150 / 0.72));
+  --map-wash: oklch(0.22 0.02 66 / 0.82);
 }
 
 @layer base {
@@ -230,12 +233,31 @@
 
   body {
     background-color: var(--color-background);
-    background-image: var(--paper-grain), var(--topo-lines);
-    background-size: 140px 140px, 240px 160px;
+    background-image:
+      linear-gradient(var(--map-wash), var(--map-wash)),
+      var(--paper-grain),
+      var(--map-light);
+    background-size: auto, 140px 140px, cover;
+    background-repeat: no-repeat, repeat, no-repeat;
+    background-position: center, 0 0, center;
+    background-attachment: scroll, scroll, fixed;
     color: var(--color-foreground);
     font-family: var(--font-sans);
     font-size: 1.0625rem;
     line-height: 1.6;
+  }
+
+  @supports (background-image: image-set(url("/art/map-texture-light.webp") type("image/webp"))) {
+    body {
+      --map-light: image-set(
+        url("/art/map-texture-light.webp") type("image/webp"),
+        url("/art/map-texture-light.jpg") type("image/jpeg")
+      );
+      --map-full: image-set(
+        url("/art/map-texture.webp") type("image/webp"),
+        url("/art/map-texture.jpg") type("image/jpeg")
+      );
+    }
   }
   h1, h2, h3, h4 {
     font-family: var(--font-display);
@@ -250,17 +272,31 @@
 }
 
 @utility bg-hero {
-  background-image: var(--gradient-hero);
+  background-color: oklch(0.29 0.043 165.2);
+  background-image:
+    var(--gradient-hero),
+    var(--map-full);
+  background-size: auto, cover;
+  background-position: center;
 }
 
 @utility card-paper {
-  background-color: var(--card);
+  background-color: oklch(0.972 0.02 88 / 0.94);
   background-image: var(--paper-grain);
-  border: 1px solid var(--border);
-  border-radius: 0.35rem;
+  border: 1px solid oklch(0.72 0.05 75);
+  border-radius: 0.2rem 0.55rem 0.25rem 0.7rem / 0.55rem 0.2rem 0.7rem 0.25rem;
   box-shadow:
     inset 0 0 0 1px oklch(0.49 0.079 76.2 / 0.28),
+    2px 3px 0 oklch(0.62 0.05 75 / 0.18),
     var(--shadow-card);
+  clip-path: polygon(
+    0.4% 1.6%, 2.2% 0.3%, 6% 1.2%, 11% 0.2%, 18% 1.4%, 27% 0.35%, 36% 1.25%,
+    46% 0.25%, 57% 1.15%, 68% 0.3%, 78% 1.35%, 88% 0.4%, 95.5% 1.2%, 99.4% 0.45%,
+    100% 2.2%, 99.5% 12%, 100% 24%, 99.55% 38%, 100% 52%, 99.5% 66%, 100% 80%,
+    99.6% 92%, 99.8% 98.2%, 96% 99.5%, 88% 98.7%, 77% 99.6%, 65% 98.8%,
+    53% 99.55%, 41% 98.75%, 29% 99.5%, 18% 98.8%, 8% 99.55%, 1.8% 98.9%,
+    0.2% 97.4%, 0.55% 86%, 0% 72%, 0.5% 58%, 0% 43%, 0.45% 29%, 0% 15%, 0.35% 4%
+  );
 }
 
 @utility section-rule {
@@ -312,14 +348,234 @@
   position: relative;
   background:
     var(--paper-grain),
-    linear-gradient(180deg, oklch(0.95 0.03 85), oklch(0.9 0.04 80));
+    linear-gradient(180deg, oklch(0.97 0.025 86 / 0.96), oklch(0.93 0.035 82 / 0.94));
   border: 1px solid oklch(0.72 0.05 75);
   box-shadow: var(--shadow-card);
 }
 
 .site-footer-band {
-  background: var(--forest);
+  background:
+    linear-gradient(oklch(0.29 0.043 165.2 / 0.88), oklch(0.29 0.043 165.2 / 0.92)),
+    var(--map-full);
+  background-size: auto, cover;
   color: var(--forest-foreground);
+}
+
+.home-map {
+  position: relative;
+  background-image:
+    linear-gradient(oklch(0.94 0.03 84 / 0.42), oklch(0.93 0.035 82 / 0.5)),
+    var(--map-full);
+  background-size: auto, cover;
+  background-position: center;
+}
+
+.scroll-heading {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 34rem);
+  margin-inline: auto;
+  min-height: 6.5rem;
+}
+
+.scroll-heading picture,
+.scroll-heading-art {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.scroll-heading-text {
+  position: absolute;
+  inset: 26% 17% 28%;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(0.95rem, 2.4vw, 1.35rem);
+  letter-spacing: 0.04em;
+  color: oklch(0.28 0.03 66);
+  line-height: 1.2;
+}
+
+.hero-scene {
+  position: relative;
+}
+
+.hero-scene-img {
+  display: block;
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+  mask-image: radial-gradient(ellipse at center, #000 62%, transparent 100%);
+}
+
+.hero-accents {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 1.25rem;
+  margin-top: -1.5rem;
+}
+
+.hero-compass {
+  display: block;
+  width: min(42%, 11rem);
+  height: auto;
+  filter: drop-shadow(0 8px 12px oklch(0.25 0.03 66 / 0.35));
+}
+
+.hero-rolled-map {
+  display: block;
+  width: min(48%, 13rem);
+  height: auto;
+}
+
+.campfire-banner {
+  overflow: hidden;
+  margin: 0 0 1.25rem;
+  border: 1px solid oklch(0.72 0.05 75);
+  background: oklch(0.95 0.03 85);
+}
+
+.campfire-banner-img {
+  display: block;
+  width: 100%;
+  height: 9.5rem;
+  object-fit: cover;
+  object-position: center 42%;
+  mix-blend-mode: multiply;
+}
+
+.counselor-trail-decor {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem 0;
+}
+
+.counselor-trail-decor img,
+.decor-compass,
+.decor-spyglass,
+.decor-map,
+.decor-lantern {
+  width: auto;
+  object-fit: contain;
+}
+
+.decor-compass { height: 4.5rem; }
+.decor-spyglass { height: 3.4rem; }
+.decor-map { height: 4.2rem; }
+.decor-lantern { height: 4.8rem; }
+
+.auth-map-wash {
+  background-image: var(--map-full);
+  background-size: cover;
+  background-position: center;
+  opacity: 0.28;
+  mix-blend-mode: multiply;
+}
+
+.auth-hiker {
+  display: block;
+  width: min(100%, 13rem);
+  height: auto;
+  margin-bottom: 1rem;
+}
+
+.auth-counselor-tools {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.auth-tool-compass { width: auto; height: 4.6rem; }
+.auth-tool-spyglass { width: auto; height: 3.2rem; }
+.auth-tool-map { width: auto; height: 4rem; }
+.auth-tool-lantern { width: auto; height: 4.8rem; }
+
+.empty-trail {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.25rem;
+}
+
+.empty-trail-hiker {
+  width: auto;
+  height: 8.5rem;
+}
+
+.empty-trail-lantern {
+  width: auto;
+  height: 6.5rem;
+}
+
+.not-found-art {
+  display: block;
+  width: auto;
+  height: 9rem;
+  margin: 0 auto 1rem;
+}
+
+table.card-paper {
+  clip-path: none;
+  border-radius: 0.35rem;
+}
+
+@media (max-width: 640px) {
+  body {
+    background-attachment: scroll;
+  }
+
+  .counselor-trail-decor .decor-spyglass,
+  .counselor-trail-decor .decor-map,
+  .auth-counselor-tools .auth-tool-spyglass,
+  .auth-counselor-tools .auth-tool-map {
+    display: none;
+  }
+
+  .auth-hiker {
+    width: 5.25rem;
+    margin-bottom: 0.6rem;
+  }
+
+  .hero-compass {
+    width: 6.5rem;
+  }
+
+  .hero-rolled-map {
+    width: 8rem;
+  }
+
+  .hero-accents {
+    margin-top: 0.5rem;
+  }
+
+  .counselor-trail-decor .decor-compass,
+  .counselor-trail-decor .decor-lantern,
+  .auth-tool-compass,
+  .auth-tool-lantern {
+    height: 3.1rem;
+  }
+
+  .campfire-banner-img {
+    height: 6.5rem;
+  }
+
+  .scroll-heading {
+    min-height: 5.4rem;
+  }
+
+  .empty-trail-hiker,
+  .not-found-art {
+    height: 6.5rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -338,6 +594,17 @@
 
 @media print {
   .no-print { display: none !important; }
+  .scroll-heading-art,
+  .hero-scene,
+  .campfire-banner,
+  .counselor-trail-decor,
+  .auth-hiker,
+  .auth-counselor-tools,
+  .empty-trail img,
+  .not-found-art,
+  picture {
+    display: none !important;
+  }
   body {
     background: white !important;
     background-image: none !important;
@@ -349,6 +616,8 @@
     background-image: none !important;
     box-shadow: none !important;
     border: 1px solid #bbb;
+    clip-path: none;
+    border-radius: 0;
   }
   .print-break { break-before: page; }
   a { color: black; text-decoration: none; }

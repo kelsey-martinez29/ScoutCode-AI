@@ -29,6 +29,8 @@ import {
 import { formatScoutInitials, formatScoutLabel } from "@/lib/scout-identity";
 import { LastActive } from "@/components/LastActive";
 import { currentLessonLabel, lastActivityAt } from "@/lib/scout-activity";
+import { ScrollHeading } from "@/components/art/ScrollHeading";
+import { EmptyTrail } from "@/components/art/TrailDecor";
 
 export const Route = createFileRoute("/_authenticated/counselor/")({ component: Roster });
 
@@ -92,7 +94,7 @@ function Roster() {
   if (!q.data) return <p className="p-10">Loading roster…</p>;
   return (
     <main className="mx-auto max-w-7xl space-y-8 px-4 py-10 sm:px-8">
-      <p className="section-rule">Counselor desk</p>
+      <ScrollHeading>Counselor desk</ScrollHeading>
       <div className="flex flex-col items-start justify-between gap-4 md:flex-row md:items-end">
         <h1 className="text-4xl font-bold">
           Roster ({q.data.scouts.length}/{MAX_SCOUTS_PER_COUNSELOR})
@@ -176,10 +178,12 @@ function Roster() {
         </p>
       </form>
       {q.data.scouts.length === 0 && (
-        <p className="card-paper p-6 text-muted-foreground">
-          No Scouts on this roster yet. Create an account above, or add fictional demo Scouts to try
-          the review flow.
-        </p>
+        <EmptyTrail kind="lantern">
+          <p className="text-muted-foreground">
+            No Scouts on this roster yet. Create an account above, or add fictional demo Scouts to try
+            the review flow.
+          </p>
+        </EmptyTrail>
       )}
       <div className="overflow-x-auto">
         <table className="card-paper w-full text-left">

@@ -5,6 +5,7 @@ import { SiteFooter } from "@/components/SiteFooter";
 import { getMyRole } from "@/lib/session";
 import { meQuery } from "@/lib/queries";
 import { formatScoutInitials } from "@/lib/scout-identity";
+import { ArtPicture } from "@/components/art/ArtPicture";
 
 export const Route = createFileRoute("/_authenticated/scout")({
   beforeLoad: async () => {
@@ -39,6 +40,14 @@ function ScoutLayout() {
           </>
         }
       />
+      <div className="no-print mx-auto hidden max-w-7xl justify-end px-4 pt-4 sm:flex sm:px-8">
+        <ArtPicture
+          name="compass-brass"
+          alt=""
+          decorative
+          imgClassName="h-16 w-auto"
+        />
+      </div>
       <div className="flex-1">
         <Outlet />
       </div>

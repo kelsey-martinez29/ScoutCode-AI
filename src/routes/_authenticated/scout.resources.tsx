@@ -5,6 +5,7 @@ import {
   RESOURCE_BOOKS,
   RESOURCE_LINKS,
 } from "@/lib/curriculum/reference";
+import { ScrollHeading } from "@/components/art/ScrollHeading";
 
 export const Route = createFileRoute("/_authenticated/scout/resources")({
   head: () => ({
@@ -19,7 +20,7 @@ export const Route = createFileRoute("/_authenticated/scout/resources")({
 function ResourcesPage() {
   return (
     <main className="mx-auto max-w-4xl space-y-6 px-4 py-10 sm:px-8">
-      <p className="section-rule">Programming resources</p>
+      <ScrollHeading>Programming resources</ScrollHeading>
       <h1 className="text-4xl font-bold">Where to look next</h1>
       <p className="rounded-xl bg-amber-soft p-4 text-amber-foreground">{PERMISSION_NOTE}</p>
       <section className="card-paper p-6">

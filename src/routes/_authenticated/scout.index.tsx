@@ -7,6 +7,8 @@ import { StatusPill } from "@/components/AppHeader";
 import { MODULES, STATUS_LABEL, activeQuestions, moduleStatus } from "@/lib/curriculum/modules";
 import { meQuery, scoutWorkQuery } from "@/lib/queries";
 import { formatScoutInitials } from "@/lib/scout-identity";
+import { ScrollHeading } from "@/components/art/ScrollHeading";
+import { CampfireBanner } from "@/components/art/TrailDecor";
 
 export const Route = createFileRoute("/_authenticated/scout/")({
   head: () => ({
@@ -38,7 +40,8 @@ function ScoutHome() {
 
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-8">
-      <p className="section-rule mb-6">Trail map</p>
+      <CampfireBanner alt="A scoutmaster and three teens review a flowchart journal and laptop beside a campfire lantern." />
+      <ScrollHeading className="mb-6">Trail map</ScrollHeading>
       <div className="mb-8 flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
         <div>
           <h1 className="text-4xl font-bold">

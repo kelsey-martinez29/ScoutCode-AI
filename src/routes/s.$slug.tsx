@@ -2,6 +2,7 @@ import { createFileRoute, useNavigate } from "@tanstack/react-router";
 import { useCallback, useEffect, useState } from "react";
 import { useServerFn } from "@tanstack/react-start";
 import { AuthShell } from "@/components/AuthShell";
+import { ArtPicture } from "@/components/art/ArtPicture";
 import { TurnstileField } from "@/components/TurnstileField";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -68,7 +69,11 @@ function ScoutRosterSignIn() {
   }
 
   return (
-    <AuthShell title="Welcome, Scout!" subtitle="Tap your initials, then enter your 4-digit PIN.">
+    <AuthShell
+      scene="scout"
+      title="Welcome, Scout!"
+      subtitle="Tap your initials, then enter your 4-digit PIN."
+    >
       {loadError ? (
         <p role="alert">{loadError}</p>
       ) : !scouts ? (
@@ -77,9 +82,15 @@ function ScoutRosterSignIn() {
         <div className="space-y-4">
           <h2 className="text-2xl font-bold">Who are you?</h2>
           {scouts.length === 0 ? (
-            <p className="rounded-sm bg-amber-soft p-4 text-amber-foreground">
-              No active Scouts are on this roster yet. Ask your counselor.
-            </p>
+            <div className="empty-trail rounded-sm bg-amber-soft p-4 text-amber-foreground">
+              <ArtPicture
+                name="lantern"
+                alt=""
+                decorative
+                imgClassName="empty-trail-lantern"
+              />
+              <p>No active Scouts are on this roster yet. Ask your counselor.</p>
+            </div>
           ) : (
             <ul className="grid grid-cols-2 gap-3">
               {scouts.map((scout) => (

@@ -15,6 +15,7 @@ import {
 } from "@/lib/counselor.functions";
 import { signOutEverywhere } from "@/lib/session";
 import { useQueryClient } from "@tanstack/react-query";
+import { ScrollHeading } from "@/components/art/ScrollHeading";
 
 export const Route = createFileRoute("/_authenticated/counselor/settings")({
   component: Settings,
@@ -57,7 +58,7 @@ function Settings() {
 
   return (
     <main className="mx-auto max-w-3xl space-y-8 px-4 py-10 sm:px-8">
-      <p className="section-rule">Camp office</p>
+      <ScrollHeading>Camp office</ScrollHeading>
       <h1 className="text-4xl font-bold">Counselor settings</h1>
 
       <section className="card-paper space-y-4 p-6">

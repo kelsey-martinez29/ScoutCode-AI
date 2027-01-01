@@ -17,7 +17,11 @@ export const Route = createFileRoute("/auth")({
 
 function ScoutAuth() {
   return (
-    <AuthShell title="Welcome, Scout!" subtitle="Use the sign-in link from your counselor.">
+    <AuthShell
+      scene="scout"
+      title="Welcome, Scout!"
+      subtitle="Use the sign-in link from your counselor."
+    >
       <div className="space-y-4">
         <h2 className="text-2xl font-bold">Scout sign in</h2>
         <p>

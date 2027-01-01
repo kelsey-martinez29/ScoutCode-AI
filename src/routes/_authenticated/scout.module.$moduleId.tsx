@@ -20,6 +20,7 @@ import { TryIt } from "@/components/lab/TryIt";
 import { meQuery, scoutWorkQuery } from "@/lib/queries";
 import { SaveLabel, useAutosave } from "@/hooks/use-autosave";
 import type { Tables } from "@/integrations/supabase/types";
+import { ScrollHeading } from "@/components/art/ScrollHeading";
 
 export const Route = createFileRoute("/_authenticated/scout/module/$moduleId")({
   loader: ({ params }) => {
@@ -93,9 +94,9 @@ function ModulePage() {
         <ArrowLeft className="size-4" /> All modules
       </Link>
       <div className="mb-6">
-        <p className="section-rule mb-3">
+        <ScrollHeading className="mb-3">
           Module {mod.number} · Requirement {mod.reqs.join(", ")}
-        </p>
+        </ScrollHeading>
         <h1 className="text-4xl font-bold">{mod.title}</h1>
         <div className="mt-5 flex items-center gap-4">
           <Progress value={((step + 1) / total) * 100} className="h-3 flex-1" />
