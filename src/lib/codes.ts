@@ -40,5 +40,10 @@ export function scoutAuthEmail(accountId: string): string {
   return `${normalizeAccountId(accountId).toLowerCase()}@scouts.troop99.invalid`;
 }
 
-export const RATE_LIMIT = { windowMinutes: 15, maxFailuresPerAccount: 5, maxFailuresGlobalPerMinute: 30 };
+export const RATE_LIMIT = {
+  windowMinutes: 15,
+  maxFailuresPerAccount: 5,
+  maxFailuresPerIp: 20,
+  maxFailuresGlobalPerMinute: 30,
+};
 

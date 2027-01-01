@@ -29,13 +29,24 @@ export const scoutWorkQuery = (scoutId: string) =>
 export const rosterQuery = queryOptions({
   queryKey: ["roster"],
   queryFn: async () => {
-    const [sc, r, so] = await Promise.all([
-      supabase.from("scouts").select("*").order("created_at"),
-      supabase.from("responses").select("scout_id, question_id, status, answer, updated_at"),
-      supabase.from("signoffs").select("scout_id, requirement"),
+    const { data: u } = await supabase.auth.getUser();
+    if (!u.user) throw new Error("Not signed in");
+    const sc = await supabase
+      .from("scouts")
+      .select("*")
+      .eq("counselor_id", u.user.id)
+      .order("created_at");
+    if (sc.error) throw sc.error;
+    const ids = (sc.data ?? []).map((s) => s.id);
+    if (ids.length === 0) return { scouts: [], responses: [], signoffs: [] };
+    const [r, so] = await Promise.all([
+      supabase
+        .from("responses")
+        .select("scout_id, question_id, status, answer, updated_at")
+        .in("scout_id", ids),
+      supabase.from("signoffs").select("scout_id, requirement").in("scout_id", ids),
     ]);
-    for (const x of [sc, r, so]) if (x.error) throw x.error;
+    for (const x of [r, so]) if (x.error) throw x.error;
     return { scouts: sc.data!, responses: r.data!, signoffs: so.data! };
   },
 });
-

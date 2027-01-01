@@ -61,6 +61,14 @@ function Index() {
               >
                 <Link to="/counselor-login">Counselor sign in</Link>
               </Button>
+              <Button
+                asChild
+                variant="outline"
+                size="xl"
+                className="border-primary-foreground/40 bg-transparent text-primary-foreground hover:bg-primary-foreground/10 hover:text-primary-foreground"
+              >
+                <Link to="/counselor-signup">Counselor sign up</Link>
+              </Button>
             </div>
           </div>
           <ul className="grid gap-4 self-end">
@@ -68,7 +76,7 @@ function Index() {
               [BookOpen, "Six modules", "Matched to the merit badge requirements"],
               [Code2, "Code Lab", "Python, web, and SQL programs that run in the browser"],
               [Users, "Counselor review", "Real sign-offs, never automatic"],
-              [ShieldCheck, "Privacy first", "First name and last initial only"],
+              [ShieldCheck, "Privacy first", "Scout initials only — no names"],
             ].map(([Icon, t, d]) => {
               const I = Icon as typeof BookOpen;
               return (

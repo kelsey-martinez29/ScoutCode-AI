@@ -14,6 +14,68 @@ export type Database = {
   }
   public: {
     Tables: {
+      counselor_recovery_codes: {
+        Row: {
+          code_hash: string
+          counselor_id: string
+          created_at: string
+          id: string
+          used_at: string | null
+        }
+        Insert: {
+          code_hash: string
+          counselor_id: string
+          created_at?: string
+          id?: string
+          used_at?: string | null
+        }
+        Update: {
+          code_hash?: string
+          counselor_id?: string
+          created_at?: string
+          id?: string
+          used_at?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "counselor_recovery_codes_counselor_id_fkey"
+            columns: ["counselor_id"]
+            isOneToOne: false
+            referencedRelation: "counselors"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      counselors: {
+        Row: {
+          council: string
+          created_at: string
+          email: string
+          id: string
+          roster_slug: string
+          troop_name: string
+          troop_number: string
+        }
+        Insert: {
+          council: string
+          created_at?: string
+          email: string
+          id: string
+          roster_slug: string
+          troop_name: string
+          troop_number: string
+        }
+        Update: {
+          council?: string
+          created_at?: string
+          email?: string
+          id?: string
+          roster_slug?: string
+          troop_name?: string
+          troop_number?: string
+        }
+        Relationships: []
+      }
       code_drafts: {
         Row: {
           code: string
@@ -83,18 +145,21 @@ export type Database = {
           account_key: string
           created_at: string
           id: number
+          ip: string | null
           success: boolean
         }
         Insert: {
           account_key: string
           created_at?: string
           id?: number
+          ip?: string | null
           success: boolean
         }
         Update: {
           account_key?: string
           created_at?: string
           id?: number
+          ip?: string | null
           success?: boolean
         }
         Relationships: []
@@ -148,33 +213,47 @@ export type Database = {
           account_id: string
           active: boolean
           code_reset_at: string | null
+          counselor_id: string | null
           created_at: string
-          first_name: string
+          first_initial: string
           id: string
           is_demo: boolean
           last_initial: string
+          middle_initial: string | null
         }
         Insert: {
           account_id: string
           active?: boolean
           code_reset_at?: string | null
+          counselor_id?: string | null
           created_at?: string
-          first_name: string
+          first_initial: string
           id: string
           is_demo?: boolean
           last_initial: string
+          middle_initial?: string | null
         }
         Update: {
           account_id?: string
           active?: boolean
           code_reset_at?: string | null
+          counselor_id?: string | null
           created_at?: string
-          first_name?: string
+          first_initial?: string
           id?: string
           is_demo?: boolean
           last_initial?: string
+          middle_initial?: string | null
         }
-        Relationships: []
+        Relationships: [
+          {
+            foreignKeyName: "scouts_counselor_id_fkey"
+            columns: ["counselor_id"]
+            isOneToOne: false
+            referencedRelation: "counselors"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       sessions: {
         Row: {
@@ -264,6 +343,12 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      counselor_owns_scout: {
+        Args: {
+          _scout_id: string
+        }
+        Returns: boolean
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]

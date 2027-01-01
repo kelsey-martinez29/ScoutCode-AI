@@ -13,10 +13,14 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
 import { Route as AuthRouteImport } from './routes/auth'
 import { Route as CounselorLoginRouteImport } from './routes/counselor-login'
+import { Route as CounselorRecoverRouteImport } from './routes/counselor-recover'
+import { Route as CounselorSignupRouteImport } from './routes/counselor-signup'
 import { Route as SetupRouteImport } from './routes/setup'
 import { Route as AuthenticatedCounselorRouteImport } from './routes/_authenticated/counselor'
 import { Route as AuthenticatedScoutRouteImport } from './routes/_authenticated/scout'
+import { Route as SSlugRouteImport } from './routes/s.$slug'
 import { Route as AuthenticatedCounselorIndexRouteImport } from './routes/_authenticated/counselor.index'
+import { Route as AuthenticatedCounselorSettingsRouteImport } from './routes/_authenticated/counselor.settings'
 import { Route as AuthenticatedScoutIndexRouteImport } from './routes/_authenticated/scout.index'
 import { Route as AuthenticatedScoutGlossaryRouteImport } from './routes/_authenticated/scout.glossary'
 import { Route as AuthenticatedScoutLabRouteImport } from './routes/_authenticated/scout.lab'
@@ -44,6 +48,16 @@ const CounselorLoginRoute = CounselorLoginRouteImport.update({
   path: '/counselor-login',
   getParentRoute: () => rootRouteImport,
 } as any)
+const CounselorRecoverRoute = CounselorRecoverRouteImport.update({
+  id: '/counselor-recover',
+  path: '/counselor-recover',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CounselorSignupRoute = CounselorSignupRouteImport.update({
+  id: '/counselor-signup',
+  path: '/counselor-signup',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const SetupRoute = SetupRouteImport.update({
   id: '/setup',
   path: '/setup',
@@ -59,10 +73,21 @@ const AuthenticatedScoutRoute = AuthenticatedScoutRouteImport.update({
   path: '/scout',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const SSlugRoute = SSlugRouteImport.update({
+  id: '/s/$slug',
+  path: '/s/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AuthenticatedCounselorIndexRoute =
   AuthenticatedCounselorIndexRouteImport.update({
     id: '/',
     path: '/',
+    getParentRoute: () => AuthenticatedCounselorRoute,
+  } as any)
+const AuthenticatedCounselorSettingsRoute =
+  AuthenticatedCounselorSettingsRouteImport.update({
+    id: '/settings',
+    path: '/settings',
     getParentRoute: () => AuthenticatedCounselorRoute,
   } as any)
 const AuthenticatedScoutIndexRoute = AuthenticatedScoutIndexRouteImport.update({
@@ -109,9 +134,13 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/counselor-login': typeof CounselorLoginRoute
+  '/counselor-recover': typeof CounselorRecoverRoute
+  '/counselor-signup': typeof CounselorSignupRoute
   '/setup': typeof SetupRoute
   '/counselor': typeof AuthenticatedCounselorRouteWithChildren
   '/scout': typeof AuthenticatedScoutRouteWithChildren
+  '/s/$slug': typeof SSlugRoute
+  '/counselor/settings': typeof AuthenticatedCounselorSettingsRoute
   '/scout/glossary': typeof AuthenticatedScoutGlossaryRoute
   '/scout/lab': typeof AuthenticatedScoutLabRoute
   '/scout/resources': typeof AuthenticatedScoutResourcesRoute
@@ -125,7 +154,11 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/auth': typeof AuthRoute
   '/counselor-login': typeof CounselorLoginRoute
+  '/counselor-recover': typeof CounselorRecoverRoute
+  '/counselor-signup': typeof CounselorSignupRoute
   '/setup': typeof SetupRoute
+  '/s/$slug': typeof SSlugRoute
+  '/counselor/settings': typeof AuthenticatedCounselorSettingsRoute
   '/scout/glossary': typeof AuthenticatedScoutGlossaryRoute
   '/scout/lab': typeof AuthenticatedScoutLabRoute
   '/scout/resources': typeof AuthenticatedScoutResourcesRoute
@@ -141,9 +174,13 @@ export interface FileRoutesById {
   '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
   '/auth': typeof AuthRoute
   '/counselor-login': typeof CounselorLoginRoute
+  '/counselor-recover': typeof CounselorRecoverRoute
+  '/counselor-signup': typeof CounselorSignupRoute
   '/setup': typeof SetupRoute
   '/_authenticated/counselor': typeof AuthenticatedCounselorRouteWithChildren
   '/_authenticated/scout': typeof AuthenticatedScoutRouteWithChildren
+  '/s/$slug': typeof SSlugRoute
+  '/_authenticated/counselor/settings': typeof AuthenticatedCounselorSettingsRoute
   '/_authenticated/scout/glossary': typeof AuthenticatedScoutGlossaryRoute
   '/_authenticated/scout/lab': typeof AuthenticatedScoutLabRoute
   '/_authenticated/scout/resources': typeof AuthenticatedScoutResourcesRoute
@@ -159,9 +196,13 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/counselor-login'
+    | '/counselor-recover'
+    | '/counselor-signup'
     | '/setup'
     | '/counselor'
     | '/scout'
+    | '/s/$slug'
+    | '/counselor/settings'
     | '/scout/glossary'
     | '/scout/lab'
     | '/scout/resources'
@@ -175,7 +216,11 @@ export interface FileRouteTypes {
     | '/'
     | '/auth'
     | '/counselor-login'
+    | '/counselor-recover'
+    | '/counselor-signup'
     | '/setup'
+    | '/s/$slug'
+    | '/counselor/settings'
     | '/scout/glossary'
     | '/scout/lab'
     | '/scout/resources'
@@ -190,9 +235,13 @@ export interface FileRouteTypes {
     | '/_authenticated'
     | '/auth'
     | '/counselor-login'
+    | '/counselor-recover'
+    | '/counselor-signup'
     | '/setup'
     | '/_authenticated/counselor'
     | '/_authenticated/scout'
+    | '/s/$slug'
+    | '/_authenticated/counselor/settings'
     | '/_authenticated/scout/glossary'
     | '/_authenticated/scout/lab'
     | '/_authenticated/scout/resources'
@@ -208,7 +257,10 @@ export interface RootRouteChildren {
   AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
   AuthRoute: typeof AuthRoute
   CounselorLoginRoute: typeof CounselorLoginRoute
+  CounselorRecoverRoute: typeof CounselorRecoverRoute
+  CounselorSignupRoute: typeof CounselorSignupRoute
   SetupRoute: typeof SetupRoute
+  SSlugRoute: typeof SSlugRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -241,6 +293,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CounselorLoginRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/counselor-recover': {
+      id: '/counselor-recover'
+      path: '/counselor-recover'
+      fullPath: '/counselor-recover'
+      preLoaderRoute: typeof CounselorRecoverRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/counselor-signup': {
+      id: '/counselor-signup'
+      path: '/counselor-signup'
+      fullPath: '/counselor-signup'
+      preLoaderRoute: typeof CounselorSignupRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/setup': {
       id: '/setup'
       path: '/setup'
@@ -262,11 +328,25 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedScoutRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/s/$slug': {
+      id: '/s/$slug'
+      path: '/s/$slug'
+      fullPath: '/s/$slug'
+      preLoaderRoute: typeof SSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/_authenticated/counselor/': {
       id: '/_authenticated/counselor/'
       path: '/'
       fullPath: '/counselor/'
       preLoaderRoute: typeof AuthenticatedCounselorIndexRouteImport
+      parentRoute: typeof AuthenticatedCounselorRoute
+    }
+    '/_authenticated/counselor/settings': {
+      id: '/_authenticated/counselor/settings'
+      path: '/settings'
+      fullPath: '/counselor/settings'
+      preLoaderRoute: typeof AuthenticatedCounselorSettingsRouteImport
       parentRoute: typeof AuthenticatedCounselorRoute
     }
     '/_authenticated/scout/': {
@@ -322,12 +402,14 @@ declare module '@tanstack/react-router' {
 }
 
 interface AuthenticatedCounselorRouteChildren {
+  AuthenticatedCounselorSettingsRoute: typeof AuthenticatedCounselorSettingsRoute
   AuthenticatedCounselorIndexRoute: typeof AuthenticatedCounselorIndexRoute
   AuthenticatedCounselorScoutScoutIdRoute: typeof AuthenticatedCounselorScoutScoutIdRoute
 }
 
 const AuthenticatedCounselorRouteChildren: AuthenticatedCounselorRouteChildren =
   {
+    AuthenticatedCounselorSettingsRoute: AuthenticatedCounselorSettingsRoute,
     AuthenticatedCounselorIndexRoute: AuthenticatedCounselorIndexRoute,
     AuthenticatedCounselorScoutScoutIdRoute:
       AuthenticatedCounselorScoutScoutIdRoute,
@@ -377,7 +459,10 @@ const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
   AuthRoute: AuthRoute,
   CounselorLoginRoute: CounselorLoginRoute,
+  CounselorRecoverRoute: CounselorRecoverRoute,
+  CounselorSignupRoute: CounselorSignupRoute,
   SetupRoute: SetupRoute,
+  SSlugRoute: SSlugRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

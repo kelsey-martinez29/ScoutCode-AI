@@ -14,5 +14,10 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
-});
 
+  it("matches counselor sign-up and roster PIN sign-in routes", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes("/counselor-signup").at(-1)?.routeId).not.toBe(rootRouteId);
+    expect(router.matchRoutes("/s/example-slug").at(-1)?.routeId).not.toBe(rootRouteId);
+  });
+});

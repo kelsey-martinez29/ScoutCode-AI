@@ -16,6 +16,7 @@ import {
 } from "@/lib/curriculum/modules";
 import { LABS, formatStoredDraft } from "@/lib/curriculum/starters";
 import { scoutWorkQuery } from "@/lib/queries";
+import { formatScoutInitials } from "@/lib/scout-identity";
 import type { Tables } from "@/integrations/supabase/types";
 
 export const Route = createFileRoute("/_authenticated/counselor/scout/$scoutId")({
@@ -27,14 +28,24 @@ function Review() {
   const qc = useQueryClient();
   const scout = useQuery({
     queryKey: ["scout", scoutId],
-    queryFn: async () =>
-      (await supabase.from("scouts").select("*").eq("id", scoutId).single()).data,
+    queryFn: async () => {
+      const { data: u } = await supabase.auth.getUser();
+      if (!u.user) return null;
+      const { data } = await supabase
+        .from("scouts")
+        .select("*")
+        .eq("id", scoutId)
+        .eq("counselor_id", u.user.id)
+        .maybeSingle();
+      return data;
+    },
   });
   const work = useQuery(scoutWorkQuery(scoutId));
   const refresh = () => {
     qc.invalidateQueries({ queryKey: ["work", scoutId] });
     qc.invalidateQueries({ queryKey: ["roster"] });
   };
+  if (scout.isFetched && !scout.data) return <p className="p-10">Scout not found.</p>;
   if (!work.data || !scout.data) return <p className="p-10">Loading…</p>;
   const s = scout.data;
   const signed = new Map(work.data.signoffs.map((x) => [x.requirement, x]));
@@ -49,21 +60,18 @@ function Review() {
     <main className="mx-auto max-w-5xl space-y-8 px-8 py-10">
       <div className="no-print flex items-center justify-between">
         <h1 className="text-4xl font-bold">
-          {s.first_name} {s.last_initial}. {s.is_demo && "(FICTIONAL DEMO)"}
+          {formatScoutInitials(s)} {s.account_id} {s.is_demo && "(FICTIONAL DEMO)"}
         </h1>
         <Button size="lg" onClick={() => window.print()}>
           <Printer /> Print / Save as PDF report
         </Button>
       </div>
       <div className="hidden print:block">
-        <h1 className="text-2xl font-bold">
-          Troop 99 Programming Merit Badge — Progress & Evidence Report
-        </h1>
+        <h1 className="text-2xl font-bold">Programming Merit Badge — Progress & Evidence Report</h1>
         <p>
-          {s.first_name} {s.last_initial}. · {s.account_id} · Generated{" "}
-          {new Date().toLocaleDateString()}. Independent troop tool; not an official Scouting
-          America document. Contains only the Scout's saved answers and counselor-recorded
-          verifications.
+          {formatScoutInitials(s)} · {s.account_id} · Generated {new Date().toLocaleDateString()}.
+          Independent troop tool; not an official Scouting America document. Contains only the
+          Scout's saved answers and counselor-recorded verifications.
         </p>
       </div>
       {MODULES.map((m) => {
