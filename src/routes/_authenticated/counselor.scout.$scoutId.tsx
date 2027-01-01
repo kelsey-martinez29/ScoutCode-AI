@@ -71,8 +71,9 @@ function Review() {
     refresh();
   }
   return (
-    <main className="mx-auto max-w-5xl space-y-8 px-8 py-10">
-      <div className="no-print flex items-center justify-between">
+    <main className="mx-auto max-w-5xl space-y-8 px-4 py-10 sm:px-8">
+      <p className="section-rule no-print">Review trail</p>
+      <div className="no-print flex flex-col items-start justify-between gap-4 md:flex-row md:items-center">
         <h1 className="text-4xl font-bold">
           {formatScoutInitials(s)} {s.account_id} {s.is_demo && "(FICTIONAL DEMO)"}
         </h1>

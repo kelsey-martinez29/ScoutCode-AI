@@ -1,5 +1,6 @@
 import { createFileRoute, Outlet, redirect } from "@tanstack/react-router";
 import { AppHeader, NavLink } from "@/components/AppHeader";
+import { SiteFooter } from "@/components/SiteFooter";
 import { getMyRole } from "@/lib/session";
 
 export const Route = createFileRoute("/_authenticated/counselor")({
@@ -15,7 +16,7 @@ export const Route = createFileRoute("/_authenticated/counselor")({
     ],
   }),
   component: () => (
-    <div className="min-h-screen">
+    <div className="flex min-h-screen flex-col">
       <AppHeader
         home="/counselor"
         who="Counselor"
@@ -26,7 +27,10 @@ export const Route = createFileRoute("/_authenticated/counselor")({
           </>
         }
       />
-      <Outlet />
+      <div className="flex-1">
+        <Outlet />
+      </div>
+      <SiteFooter band />
     </div>
   ),
 });

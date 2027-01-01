@@ -168,7 +168,7 @@ export function WebLab({
           </TabsContent>
         </Tabs>
         <div className="border-t">
-          <h3 className="bg-muted px-4 py-2 text-sm font-bold">Preview</h3>
+          <h3 className="bg-forest px-4 py-2 text-sm font-bold text-forest-foreground">Preview</h3>
           <iframe
             key={frameKey}
             ref={frameRef}

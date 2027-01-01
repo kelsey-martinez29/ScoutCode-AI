@@ -60,6 +60,7 @@ function Lab() {
   const sql = OPTIONAL_LABS[1];
   return (
     <main className="mx-auto max-w-7xl px-4 py-10 sm:px-8">
+      <p className="section-rule mb-4">Campfire workshop</p>
       <h1 className="text-4xl font-bold">Code Lab</h1>
       <p className="mt-2 max-w-3xl text-lg text-muted-foreground">
         Requirements 5(a), 5(b), and 5(c). Each program takes input, makes a decision, and shows

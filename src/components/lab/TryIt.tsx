@@ -104,8 +104,8 @@ export function TryIt({ example }: { example: LessonExample }) {
   }
 
   return (
-    <div className="mt-6 overflow-hidden rounded-xl border">
-      <div className="flex flex-wrap items-center justify-between gap-2 bg-muted px-4 py-2">
+    <div className="mt-6 overflow-hidden rounded-sm border border-brass/40">
+      <div className="flex flex-wrap items-center justify-between gap-2 bg-forest px-4 py-2 text-forest-foreground">
         <p className="font-display font-bold">{example.title}</p>
         <div className="flex gap-2">
           <Button size="sm" onClick={run} disabled={running}>
@@ -126,7 +126,7 @@ export function TryIt({ example }: { example: LessonExample }) {
         value={code}
         spellCheck={false}
         onChange={(event) => setCode(event.target.value)}
-        className="min-h-36 w-full resize-y bg-card p-3 font-mono text-sm leading-6 outline-none"
+        className="campfire-pane min-h-36 w-full resize-y p-3 font-mono text-sm leading-6 outline-none"
       />
       <OutputPanel label={`${example.language} try-it console`} lines={lines}>
         {prompt && (
@@ -137,7 +137,7 @@ export function TryIt({ example }: { example: LessonExample }) {
                 autoFocus
                 value={typed}
                 onChange={(event) => setTyped(event.target.value)}
-                className="mt-1 w-full rounded-md border bg-background px-2 py-1 font-mono text-foreground"
+                className="mt-1 w-full rounded-sm border border-brass/40 bg-[#1c1814] px-2 py-1 font-mono text-[#f3ead6]"
               />
             </label>
             <Button type="submit" size="sm">

@@ -1,14 +1,12 @@
 import { Link } from "@tanstack/react-router";
-import { Compass } from "lucide-react";
+import { ScoutCodeCrest } from "@/components/decor/Ornaments";
 
 export function Brand({ to = "/" }: { to?: "/" | "/scout" | "/counselor" }) {
   return (
-    <Link to={to} className="flex items-center gap-3">
-      <span className="grid size-10 place-items-center rounded-lg bg-forest text-forest-foreground">
-        <Compass className="size-6" aria-hidden />
-      </span>
+    <Link to={to} className="flex items-center gap-3 rounded-sm focus-visible:outline-offset-4">
+      <ScoutCodeCrest className="size-11 shrink-0" />
       <span className="leading-tight">
-        <span className="block font-display text-lg font-bold">ScoutCode AI</span>
+        <span className="block font-display text-lg font-bold tracking-wide">ScoutCode AI</span>
         <span className="block text-xs opacity-80">Troop 99 · Programming Merit Badge</span>
       </span>
     </Link>
@@ -24,4 +22,3 @@ export function Disclaimer() {
     </p>
   );
 }
-

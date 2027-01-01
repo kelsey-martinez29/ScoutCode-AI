@@ -56,7 +56,8 @@ function Settings() {
   const signInUrl = slug ? `${window.location.origin}/s/${slug}` : "";
 
   return (
-    <main className="mx-auto max-w-3xl space-y-8 px-8 py-10">
+    <main className="mx-auto max-w-3xl space-y-8 px-4 py-10 sm:px-8">
+      <p className="section-rule">Camp office</p>
       <h1 className="text-4xl font-bold">Counselor settings</h1>
 
       <section className="card-paper space-y-4 p-6">

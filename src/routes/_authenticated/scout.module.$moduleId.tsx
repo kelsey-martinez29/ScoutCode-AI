@@ -93,7 +93,7 @@ function ModulePage() {
         <ArrowLeft className="size-4" /> All modules
       </Link>
       <div className="mb-6">
-        <p className="font-display font-bold text-forest">
+        <p className="section-rule mb-3">
           Module {mod.number} · Requirement {mod.reqs.join(", ")}
         </p>
         <h1 className="text-4xl font-bold">{mod.title}</h1>

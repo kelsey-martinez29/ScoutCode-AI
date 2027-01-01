@@ -184,7 +184,7 @@ export function SqlLab({
           minHeight={280}
         />
         <div className="border-t" aria-live="polite">
-          <h3 className="bg-muted px-4 py-2 text-sm font-bold">Results</h3>
+          <h3 className="bg-forest px-4 py-2 text-sm font-bold text-forest-foreground">Results</h3>
           <p className="px-4 pt-3 text-sm text-muted-foreground">{note}</p>
           {error && (
             <p

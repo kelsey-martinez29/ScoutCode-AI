@@ -77,7 +77,9 @@ function ScoutRosterSignIn() {
         <div className="space-y-4">
           <h2 className="text-2xl font-bold">Who are you?</h2>
           {scouts.length === 0 ? (
-            <p>No active Scouts are on this roster yet. Ask your counselor.</p>
+            <p className="rounded-sm bg-amber-soft p-4 text-amber-foreground">
+              No active Scouts are on this roster yet. Ask your counselor.
+            </p>
           ) : (
             <ul className="grid grid-cols-2 gap-3">
               {scouts.map((scout) => (
@@ -86,7 +88,7 @@ function ScoutRosterSignIn() {
                     type="button"
                     size="xl"
                     variant="outline"
-                    className="w-full"
+                    className="h-16 w-full text-xl"
                     onClick={() => setPicked(scout)}
                   >
                     {scout.label}
@@ -110,7 +112,7 @@ function ScoutRosterSignIn() {
               maxLength={4}
               value={pin}
               onChange={(e) => setPin(e.target.value.replace(/\D/g, "").slice(0, 4))}
-              className="h-14 text-center font-mono text-3xl tracking-[0.4em]"
+              className="h-16 text-center font-mono text-3xl tracking-[0.4em]"
               required
             />
           </div>
@@ -123,7 +125,7 @@ function ScoutRosterSignIn() {
           <Button type="submit" size="xl" className="w-full" disabled={busy || pin.length !== 4}>
             {busy ? "Signing in…" : "Sign in"}
           </Button>
-          <Button type="button" variant="ghost" className="w-full" onClick={() => setPicked(null)}>
+          <Button type="button" variant="ghost" className="h-12 w-full" onClick={() => setPicked(null)}>
             Back to initials
           </Button>
         </form>
