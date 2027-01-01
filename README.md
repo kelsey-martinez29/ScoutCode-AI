@@ -12,10 +12,9 @@ An independent learning tool. Not an official Scouting America website or produc
 
 Home, desktop and mobile:
 
-<p>
-  <img src="docs/screenshots/home-desktop.webp" alt="ScoutCode AI home page on desktop, with the vintage map background, scoutmaster compass scene, and brass compass" width="700" />
-  <img src="docs/screenshots/home-mobile.webp" alt="ScoutCode AI home page on a phone" width="240" />
-</p>
+| Desktop | Mobile |
+| --- | --- |
+| ![ScoutCode AI home page on desktop, with the vintage map background, scoutmaster compass scene, and brass compass](docs/screenshots/home-desktop.webp) | ![ScoutCode AI home page on a phone](docs/screenshots/home-mobile.webp) |
 
 Scout PIN sign-in, using demo initials A.Q.:
 
