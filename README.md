@@ -1,10 +1,43 @@
 # ScoutCode AI
 
-**Programming Merit Badge learning companion for Scouting America counselors and Scouts**
+**Programming Merit Badge trail for Scouts and counselors**
 
 [Open the deployed app](https://scoutcode-ai.kelseymartinez12.workers.dev)
 
 ScoutCode AI is a web-based learning experience designed to guide Scouts through Programming Merit Badge topics and keep their written workbook responses organized. Counselors from any troop can create their own account and manage only their own roster.
+
+An independent learning tool. Not an official Scouting America website or product.
+
+## Screenshots
+
+Home, desktop and mobile:
+
+<p>
+  <img src="docs/screenshots/home-desktop.webp" alt="ScoutCode AI home page on desktop, with the vintage map background, scoutmaster compass scene, and brass compass" width="700" />
+  <img src="docs/screenshots/home-mobile.webp" alt="ScoutCode AI home page on a phone" width="240" />
+</p>
+
+Scout PIN sign-in, using demo initials A.Q.:
+
+![Scout PIN sign-in for demo Scout A.Q.](docs/screenshots/scout-pin.webp)
+
+Scout dashboard for demo Scout A.Q.:
+
+![Scout dashboard trail map for demo Scout A.Q.](docs/screenshots/scout-dashboard.webp)
+
+Code Lab:
+
+![Code Lab with a short Python program](docs/screenshots/code-lab.webp)
+
+Counselor login:
+
+![Counselor login page](docs/screenshots/counselor-login.webp)
+
+Counselor roster with demo initials A.Q. and M.L.:
+
+![Counselor roster showing demo Scouts A.Q. and M.L.](docs/screenshots/counselor-roster.webp)
+
+Signed-in screens use fictional demo data only: Scout initials, never real names.
 
 ## Features
 
