@@ -56,22 +56,6 @@ Pyodide is loaded in the browser from `https://cdn.jsdelivr.net/pyodide/v314.0.8
 
 Counselors may store only a Scout's initials: first initial, optional middle initial, and last initial. The site displays those as `A.Q.` or `A.M.Q.`. Full names and other kid information are not collected. Internal account IDs remain the real key and stay visible to counselors so two Scouts with the same initials can be told apart.
 
-## Screenshots
-
-![ScoutCode AI homepage](docs/images/homepage.png)
-The public homepage, signed out.
-
-![Scout dashboard](docs/images/dashboard.png)
-The Scout module list after sign-in.
-
-![Lesson module](docs/images/lesson.png)
-A lesson card from Module 1, Safety.
-
-![Code Lab](docs/images/code-lab.png)
-The Code Lab after running a short Python program.
-
-Signed-in screens were captured from a local run with example data.
-
 ## Technology
 
 - React, TypeScript, TanStack Start, Tailwind CSS
