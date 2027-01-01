@@ -1,3 +1,5 @@
+import { REQUIREMENT_5_LANGUAGE_NOTE, REQUIREMENT_5_LANGUAGES } from "./languages";
+
 // Original lessons for Troop 99. Facts follow the 2025 Programming merit badge requirements
 // and the 2025 Programming pamphlet (ISBN 978-0-8395-0029-2). Wording here is original.
 // Trace labels such as P87 point at the pamphlet page a card is based on. No pamphlet
@@ -5,12 +7,19 @@
 
 export type LessonLink = { href: string; label: string };
 
+export type LessonExample = {
+  title: string;
+  language: "python" | "javascript" | "lua";
+  code: string;
+};
+
 export type LessonCard = {
   title: string;
   body: string[];
   tip?: string;
   trace?: string;
   links?: LessonLink[];
+  examples?: LessonExample[];
 };
 
 export type QuestionChoice = { value: string; label: string };
@@ -444,7 +453,7 @@ export const MODULES: Module[] = [
     number: 5,
     title: "Three Programs",
     summary:
-      "Write, debug, demonstrate, and explain a Python program, a web program, and a SQL query.",
+      "Learn Python, JavaScript, and Lua, then write, debug, demonstrate, and explain one program in each language.",
     reqs: ["5a", "5b", "5c"],
     codeLab: true,
     lesson: [
@@ -452,7 +461,8 @@ export const MODULES: Module[] = [
         title: "Input, a decision, and output",
         trace: "P3–P4, P27–P28 · Requirement 5",
         body: [
-          "Each program for requirement 5 must take input, make a decision from that input, and produce output from the decision. Your counselor helps you choose the languages. For Troop 99 they are Python, HTML/CSS/JavaScript, and SQL.",
+          "Each program for requirement 5 must take input, make a decision from that input, and produce output from the decision. Your counselor helps you choose the languages. " +
+            REQUIREMENT_5_LANGUAGE_NOTE,
           "You may modify a sample, including the starters in the Code Lab. A simulation is fine. If an AI chatbot writes some of the code, you still have to modify it, debug it, demonstrate it, and explain it.",
           "Before you code: write the requirements, then a design such as a flowchart or pseudocode. Coding comes third.",
         ],
@@ -461,21 +471,175 @@ export const MODULES: Module[] = [
         title: "Languages, tools, and bugs",
         trace: "P17, P28–P31, P36, P90",
         body: [
-          "A development environment is the set of tools you use to write, test, and debug. The Code Lab is your environment for these three languages. Debugging means finding and removing errors.",
-          "Python and JavaScript are interpreted: they run without a separate compile step you start yourself. SQL runs when you ask the database a question. A compiled language, by contrast, is translated to machine code first.",
-          "Structured programs use loops and if/then or while decisions, not only a straight list of steps. A for, while, or repeat loop should end. An infinite loop can freeze the program. Use Stop in the Python lab if that happens.",
+          "A development environment is the set of tools you use to write, test, and debug. The Code Lab is your environment for these languages. Debugging means finding and removing errors.",
+          "Python, JavaScript, and Lua are interpreted: they run without a separate compile step you start yourself. A compiled language, by contrast, is translated to machine code first.",
+          "Structured programs use loops and if/then or while decisions, not only a straight list of steps. A for, while, or repeat loop should end. An infinite loop can freeze the program. Use Stop in the lab if that happens.",
           "A reliable debug habit: write what you expected, what actually happened, what you changed, and whether the change worked. Change one thing at a time.",
         ],
         tip: "The counselor signs the demonstration only after seeing the program run. Saving a draft does not complete the requirement.",
       },
       {
-        title: "Your three projects",
-        trace: "P37, P52, P54, P66, P69",
+        title: "Python: what it is, and how the code looks",
+        trace: "P37 · Requirement 5(a)",
         body: [
-          "5(a) Python. The starter, Campout Packing Helper, reads tonight's low temperature and chooses a packing list. Python is a readable scripting language used in science and engineering. The debug challenge is a patrol dues tracker, the kind of small business program the pamphlet describes.",
-          "5(b) HTML, CSS, and JavaScript. HTML structures the page, CSS sets the look, and JavaScript reads the form and decides what sentence to show. The starter converts Fahrenheit and picks a message, in the spirit of the pamphlet's web example. The debug challenge is a traffic-light helper.",
-          "5(c) SQL. SQL is the query language for a relational database, and it runs when someone interacts with that data. Your input is the filter or the comparison you write, the decision is a WHERE, CASE WHEN, or HAVING clause, and the output is the result table. The starter reports who still owes dues. The debug challenge counts badges per patrol. Your counselor chose SQL for this requirement.",
-          "Open the Code Lab to run each one. Explain each program in the questions below: how it reads input, how it decides, and how the output follows.",
+          "Python is a readable scripting language. People use it in science, engineering, data work, and many AI tools. Indentation — the spaces at the start of a line — is part of the language. It shows which lines belong inside an if or a loop.",
+          'A comment starts with #. Python ignores the rest of that line, so you can leave notes for yourself. A variable is a name that holds a value, such as temperature = 32. Text goes in quotes and is called a string, such as "tent". A number can be written without quotes, such as 40.',
+          "print() produces output. It shows a value in the console.",
+        ],
+        examples: [
+          {
+            title: "Try it: comments, a variable, and print",
+            language: "python",
+            code: `# This line is a comment. Python skips it.
+patrol = "Owls"
+scouts = 8
+print(patrol)
+print(scouts)
+print("Ready for the meeting")`,
+          },
+        ],
+      },
+      {
+        title: "Python: input, decisions, loops, and output",
+        trace: "P31, P36 · Requirement 5(a)",
+        body: [
+          "input() waits for a person to type a line. The answer comes back as text, so int() or float() turns a typed number into a number you can compare.",
+          "A decision uses if, elif, and else. Comparison operators include == (equal), != (not equal), <, >, <=, and >=. Only one branch runs.",
+          "A for loop repeats once for each item. A while loop repeats while a condition stays true. Change something inside the loop so the condition can become false. If the condition never becomes false, the loop is infinite. Press Stop.",
+        ],
+        examples: [
+          {
+            title: "Try it: input and a decision",
+            language: "python",
+            code: `answer = input("Did you pack a flashlight? (yes/no) ")
+if answer == "yes":
+    print("Good. The trail will be dark.")
+else:
+    print("Pack a flashlight before you leave.")`,
+          },
+          {
+            title: "Try it: a loop that ends",
+            language: "python",
+            code: `count = 1
+while count <= 3:
+    print("Buddy check", count)
+    count = count + 1
+print("Buddy checks finished.")`,
+          },
+        ],
+      },
+      {
+        title: "JavaScript: what it is, and how the code looks",
+        trace: "P52 · Requirement 5(b)",
+        body: [
+          "JavaScript is the language browsers already know. It makes web pages respond to people, and it is also used in many apps. This lab runs JavaScript by itself, with a console, so you can practice the language before you put it on a page.",
+          'A one-line comment starts with //. A block comment sits between /* and */. Use const for a value that should not be reassigned, and let for a value that will change. Strings use quotes, such as "Owls". Numbers do not, such as 8. End most statements with a semicolon.',
+          "console.log() or print() produces output in this lab.",
+        ],
+        examples: [
+          {
+            title: "Try it: comments, variables, and output",
+            language: "javascript",
+            code: `// This is a comment. JavaScript skips it.
+const patrol = "Owls";
+let scouts = 8;
+print(patrol);
+print(scouts);
+print("Ready for the meeting");`,
+          },
+        ],
+      },
+      {
+        title: "JavaScript: input, decisions, loops, and output",
+        trace: "P31, P36 · Requirement 5(b)",
+        body: [
+          "In this lab, input() waits for a typed line and returns text. Number() turns that text into a number. A blank or a word becomes NaN, which means not a number.",
+          "A decision uses if, else if, and else. Use === to test equal and !== to test not equal. Other comparisons are <, >, <=, and >=. Curly braces { } hold the lines that belong to a branch.",
+          "A for loop or a while loop should change its counter. If a while condition stays true forever, the loop is infinite. Press Stop.",
+        ],
+        examples: [
+          {
+            title: "Try it: input and a decision",
+            language: "javascript",
+            code: `const answer = input("Did you pack a flashlight? (yes/no) ");
+if (answer === "yes") {
+  print("Good. The trail will be dark.");
+} else {
+  print("Pack a flashlight before you leave.");
+}`,
+          },
+          {
+            title: "Try it: a loop that ends",
+            language: "javascript",
+            code: `let count = 1;
+while (count <= 3) {
+  print("Buddy check " + count);
+  count = count + 1;
+}
+print("Buddy checks finished.");`,
+          },
+        ],
+      },
+      {
+        title: "Lua: what it is, and how the code looks",
+        trace: "Requirement 5(c)",
+        body: [
+          "Lua is a small, fast language that other programs can embed. Games use it so designers can change rules without rebuilding the whole game. Roblox uses a close cousin of Lua called Luau. Lua also shows up in tools such as game mods and some app plug-ins.",
+          'A one-line comment starts with --. A block comment sits between --[[ and ]]. Write local before a variable name when you can, such as local patrol = "Owls". Strings use quotes. Numbers do not. Lua uses nil for a missing value.',
+          "print() produces output. It can show more than one value, separated by tabs.",
+        ],
+        examples: [
+          {
+            title: "Try it: comments, variables, and print",
+            language: "lua",
+            code: `-- This is a comment. Lua skips it.
+local patrol = "Owls"
+local scouts = 8
+print(patrol)
+print(scouts)
+print("Ready for the meeting")`,
+          },
+        ],
+      },
+      {
+        title: "Lua: input, decisions, loops, and output",
+        trace: "P31, P36 · Requirement 5(c)",
+        body: [
+          "In this lab, input() waits for a typed line and returns text. tonumber() turns that text into a number. If the text is not a number, tonumber returns nil.",
+          "A decision uses if, elseif, and else, and it ends with end. Equal is ==. Not equal is ~=. Other comparisons are <, >, <=, and >=.",
+          "A numeric for loop looks like for count = 1, 3 do. A while loop repeats while a condition is true. Update the counter, then close the loop with end. If the condition never becomes false, press Stop.",
+        ],
+        examples: [
+          {
+            title: "Try it: input and a decision",
+            language: "lua",
+            code: `local answer = input("Did you pack a flashlight? (yes/no) ")
+if answer == "yes" then
+  print("Good. The trail will be dark.")
+else
+  print("Pack a flashlight before you leave.")
+end`,
+          },
+          {
+            title: "Try it: a loop that ends",
+            language: "lua",
+            code: `local count = 1
+while count <= 3 do
+  print("Buddy check " .. count)
+  count = count + 1
+end
+print("Buddy checks finished.")`,
+          },
+        ],
+      },
+      {
+        title: "Your three projects",
+        trace: "P37, P52 · Requirement 5",
+        body: [
+          `5(a) ${REQUIREMENT_5_LANGUAGES[0]!.name}. The starter, Campout Packing Helper, reads tonight's low temperature and chooses a packing list. The debug challenge is a patrol dues tracker.`,
+          `5(b) ${REQUIREMENT_5_LANGUAGES[1]!.name}. The starter, Trail Snack Helper, reads how many miles today's hike is and chooses a snack plan. The debug challenge is a meeting roll call.`,
+          `5(c) ${REQUIREMENT_5_LANGUAGES[2]!.name}. The starter, Lantern Check, reads hours until lights out and a battery percent, then chooses a lantern plan. The debug challenge is a patrol snack count.`,
+          "Open the Code Lab to run each one. Explain each program in the questions below: how it reads input, how it decides, and how the output follows. Extra web-page and SQL practice stays in the Code Lab if you want it. Those extras are not the three requirement programs.",
         ],
       },
     ],
@@ -495,32 +659,31 @@ export const MODULES: Module[] = [
         rows: 4,
       },
       {
-        id: "5b.q1",
+        id: "5b.js.q1",
         req: "5b",
-        prompt:
-          "HTML, CSS, and JavaScript: What did you write or change, and what bug did you find and fix?",
+        prompt: "JavaScript: What did you write or change, and what bug did you find and fix?",
         help: "Use the Code Lab notes for the expected result, what happened, what you changed, and whether it worked.",
         rows: 5,
       },
       {
-        id: "5d.q2",
+        id: "5b.js.q2",
         req: "5b",
         prompt:
-          "Web program: Explain how it processes input, makes decisions, and produces output.",
+          "JavaScript program: Explain how it processes input, makes decisions, and produces output.",
         rows: 4,
       },
       {
-        id: "5c.q1",
+        id: "5c.lua.q1",
         req: "5c",
-        prompt: "SQL: What did you write or change, and what bug did you find and fix?",
-        help: "Say which part of the query is the input, which clause makes the decision, and what the result table shows.",
+        prompt: "Lua: What did you write or change, and what bug did you find and fix?",
+        help: "Use the Code Lab notes for the expected result, what happened, what you changed, and whether it worked.",
         rows: 5,
       },
       {
-        id: "5d.q3",
+        id: "5c.lua.q2",
         req: "5c",
         prompt:
-          "SQL program: Explain how it processes input, makes decisions, and produces output.",
+          "Lua program: Explain how it processes input, makes decisions, and produces output.",
         rows: 4,
       },
     ],
@@ -535,13 +698,13 @@ export const MODULES: Module[] = [
         id: "5b.demo",
         req: "5b",
         label:
-          "Scout demonstrated the HTML/CSS/JavaScript program and explained how it uses input, decisions, and output",
+          "Scout demonstrated the JavaScript program and explained how it uses input, decisions, and output",
       },
       {
         id: "5c.demo",
         req: "5c",
         label:
-          "Scout demonstrated the SQL program and explained how it uses input, decisions, and output",
+          "Scout demonstrated the Lua program and explained how it uses input, decisions, and output",
       },
     ],
   },
@@ -697,7 +860,15 @@ export const ALL_SIGNOFFS = MODULES.flatMap((m) =>
 );
 
 /** Answers kept in the database after prompts were retired. Counselors can still read them. */
-export const RETIRED_QUESTION_IDS = ["6.q1", "6.q2", "6.q3"] as const;
+export const RETIRED_QUESTION_IDS = [
+  "6.q1",
+  "6.q2",
+  "6.q3",
+  "5b.q1",
+  "5d.q2",
+  "5c.q1",
+  "5d.q3",
+] as const;
 
 export function getModule(id: string) {
   return MODULES.find((m) => m.id === id);

@@ -67,6 +67,7 @@ export function SqlLab({
   onSubmitExplain,
   explainState,
   explainPrompt,
+  showExplain = true,
 }: {
   meta: SqlLabMeta;
   code: string;
@@ -81,6 +82,7 @@ export function SqlLab({
   onSubmitExplain: () => void;
   explainState: SaveState;
   explainPrompt: string;
+  showExplain?: boolean;
 }) {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -250,6 +252,7 @@ export function SqlLab({
           onExplain={onExplain}
           onSubmitExplain={onSubmitExplain}
           explainState={explainState}
+          showExplain={showExplain}
         />
       </div>
     </div>

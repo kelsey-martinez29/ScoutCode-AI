@@ -66,14 +66,17 @@ function Roster() {
   function exportCsv() {
     const d = q.data!;
     const esc = (s: string) => `"${s.replace(/"/g, '""')}"`;
-    const rows = [["scout", "account_id", "question", "status", "answer"].join(",")];
+    const rows = [["scout", "account_id", "question", "prompt", "status", "answer"].join(",")];
     for (const r of d.responses) {
       const s = d.scouts.find((x) => x.id === r.scout_id);
+      const prompt =
+        ALL_QUESTIONS.find((q) => q.id === r.question_id)?.prompt ?? "(earlier prompt)";
       rows.push(
         [
           esc(s ? formatScoutInitials(s) : ""),
           s?.account_id ?? "",
           r.question_id,
+          esc(prompt),
           r.status,
           esc(r.answer),
         ].join(","),

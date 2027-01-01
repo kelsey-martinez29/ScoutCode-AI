@@ -16,6 +16,7 @@ import {
   type Question,
 } from "@/lib/curriculum/modules";
 import { PERMISSION_NOTE } from "@/lib/curriculum/reference";
+import { TryIt } from "@/components/lab/TryIt";
 import { meQuery, scoutWorkQuery } from "@/lib/queries";
 import { SaveLabel, useAutosave } from "@/hooks/use-autosave";
 import type { Tables } from "@/integrations/supabase/types";
@@ -167,6 +168,13 @@ function LessonView({ card }: { card: Module["lesson"][number] }) {
             </a>
           ))}
           <p className="text-sm text-muted-foreground">{PERMISSION_NOTE}</p>
+        </div>
+      )}
+      {card.examples && card.examples.length > 0 && (
+        <div className="mt-6 space-y-4">
+          {card.examples.map((example) => (
+            <TryIt key={example.title} example={example} />
+          ))}
         </div>
       )}
       {card.tip && (

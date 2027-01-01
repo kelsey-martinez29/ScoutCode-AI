@@ -23,7 +23,7 @@ export const INTRO_SECTIONS: ReferenceSection[] = [
     trace: "Pamphlet pp. 10–11",
     paragraphs: [
       "The pamphlet compares one kind of task written in more than one language. One of those examples is Visual Basic .NET, an object-oriented language used for Windows programs.",
-      "Troop 99's three languages are Python, HTML with CSS and JavaScript, and SQL. The Code Lab starts each one with a small temperature or camp example so you can see input, a decision, and output side by side.",
+      "Requirement 5 uses three different languages, with counselor approval. This site teaches Python, JavaScript, and Lua. The Code Lab starts each one with a small camp example so you can see input, a decision, and output side by side.",
     ],
   },
 ];
@@ -40,18 +40,23 @@ else:
   },
   {
     language: "JavaScript",
-    code: `const f = Number(document.getElementById("temp").value);
+    code: `const f = Number(input("Degrees F? "));
 const c = Math.round((f - 32) * 5 / 9);
 if (f < 40) {
-  result.textContent = c + " C — cold";
+  print(c + " C — cold");
+} else {
+  print(c + " C");
 }`,
   },
   {
-    language: "SQL",
-    code: `SELECT CASE
-  WHEN degrees_f < 40 THEN 'cold'
-  ELSE 'not cold'
-END AS message;`,
+    language: "Lua",
+    code: `local f = tonumber(input("Degrees F? "))
+local c = math.floor((f - 32) * 5 / 9 + 0.5)
+if f < 40 then
+  print(c, "C — cold")
+else
+  print(c, "C")
+end`,
   },
 ];
 
