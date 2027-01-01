@@ -8,7 +8,13 @@
       "when": 1794419175578,
       "tag": "0000_scoutcode_schema",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798779600000,
+      "tag": "0001_counselor_isolation_and_initials",
+      "breakpoints": true
     }
   ]
 }
-

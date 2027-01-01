@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { AppHeader, NavLink } from "@/components/AppHeader";
 import { getMyRole } from "@/lib/session";
 import { meQuery } from "@/lib/queries";
+import { formatScoutInitials } from "@/lib/scout-identity";
 
 export const Route = createFileRoute("/_authenticated/scout")({
   beforeLoad: async () => {
@@ -26,7 +27,7 @@ function ScoutLayout() {
     <div className="min-h-screen">
       <AppHeader
         home="/scout"
-        who={s ? `${s.first_name} ${s.last_initial}.${s.is_demo ? " · FICTIONAL DEMO" : ""}` : ""}
+        who={s ? `${formatScoutInitials(s)}${s.is_demo ? " · FICTIONAL DEMO" : ""}` : ""}
         nav={
           <>
             <NavLink to="/scout">My modules</NavLink>
