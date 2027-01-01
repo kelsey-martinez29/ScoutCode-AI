@@ -46,8 +46,8 @@ function Index() {
               Learn to code, one Tuesday at a time.
             </h1>
             <p className="mt-5 max-w-xl text-xl opacity-90">
-              Short lessons, one question at a time, and a Code Lab for Python, HTML/CSS/JavaScript,
-              and SQL. Your programs run in your own browser, and your work saves as you go.
+              Short lessons, one question at a time, and a Code Lab for Python, JavaScript, and Lua.
+              Your programs run in your own browser, and your work saves as you go.
             </p>
             <div className="mt-10 flex flex-wrap gap-4">
               <Button asChild variant="hero" size="xl">
@@ -74,7 +74,7 @@ function Index() {
           <ul className="grid gap-4 self-end">
             {[
               [BookOpen, "Six modules", "Matched to the merit badge requirements"],
-              [Code2, "Code Lab", "Python, web, and SQL programs that run in the browser"],
+              [Code2, "Code Lab", "Python, JavaScript, and Lua programs that run in the browser"],
               [Users, "Counselor review", "Real sign-offs, never automatic"],
               [ShieldCheck, "Privacy first", "Scout initials only — no names"],
             ].map(([Icon, t, d]) => {

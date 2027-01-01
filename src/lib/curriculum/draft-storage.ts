@@ -1,16 +1,16 @@
-import type { StorageLab } from "./starters";
+import type { LocalDraftKey } from "./starters";
 
 export type LocalDraft = { code: string; explanation: string };
 
-function draftKey(scoutId: string, storageLab: StorageLab) {
+function draftKey(scoutId: string, storageLab: LocalDraftKey) {
   return `scoutcode-draft:${scoutId}:${storageLab}`;
 }
 
-function legacyKey(scoutId: string, storageLab: StorageLab) {
+function legacyKey(scoutId: string, storageLab: LocalDraftKey) {
   return `scoutcode-legacy:${scoutId}:${storageLab}`;
 }
 
-export function readLocalDraft(scoutId: string, storageLab: StorageLab): LocalDraft | null {
+export function readLocalDraft(scoutId: string, storageLab: LocalDraftKey): LocalDraft | null {
   try {
     const raw = localStorage.getItem(draftKey(scoutId, storageLab));
     if (!raw) return null;
@@ -26,7 +26,7 @@ export function readLocalDraft(scoutId: string, storageLab: StorageLab): LocalDr
   }
 }
 
-export function writeLocalDraft(scoutId: string, storageLab: StorageLab, draft: LocalDraft) {
+export function writeLocalDraft(scoutId: string, storageLab: LocalDraftKey, draft: LocalDraft) {
   try {
     localStorage.setItem(draftKey(scoutId, storageLab), JSON.stringify(draft));
   } catch {
@@ -34,8 +34,8 @@ export function writeLocalDraft(scoutId: string, storageLab: StorageLab, draft: 
   }
 }
 
-/** Keep an older Scratch or Lua draft in this browser before a new save replaces the single database slot. */
-export function backupLegacyDraft(scoutId: string, storageLab: StorageLab, previous: string) {
+/** Keep an older Scratch, web, SQL, or Lua draft in this browser before a new save replaces a slot. */
+export function backupLegacyDraft(scoutId: string, storageLab: LocalDraftKey, previous: string) {
   if (!previous.trim()) return;
   try {
     const key = legacyKey(scoutId, storageLab);
@@ -45,7 +45,7 @@ export function backupLegacyDraft(scoutId: string, storageLab: StorageLab, previ
   }
 }
 
-export function readLegacyBackup(scoutId: string, storageLab: StorageLab): string | null {
+export function readLegacyBackup(scoutId: string, storageLab: LocalDraftKey): string | null {
   try {
     return localStorage.getItem(legacyKey(scoutId, storageLab));
   } catch {

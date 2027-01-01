@@ -25,6 +25,7 @@ export function WebLab({
   onSubmitExplain,
   explainState,
   explainPrompt,
+  showExplain = true,
 }: {
   meta: WebLabMeta;
   files: WebFiles;
@@ -40,6 +41,7 @@ export function WebLab({
   onSubmitExplain: () => void;
   explainState: SaveState;
   explainPrompt: string;
+  showExplain?: boolean;
 }) {
   const frameRef = useRef<HTMLIFrameElement>(null);
   const lineRef = useRef(0);
@@ -192,6 +194,7 @@ export function WebLab({
         onExplain={onExplain}
         onSubmitExplain={onSubmitExplain}
         explainState={explainState}
+        showExplain={showExplain}
       />
     </div>
   );

@@ -1,29 +1,38 @@
 import { BADGES_BUGGY_SQL, DUES_STARTER_SQL, TROOP_SEED_SQL } from "./troop-db";
 
 /**
- * Requirement 5 labs. The database still allows only python, scratch, and lua in code_drafts.lab,
- * so the web lab reuses the scratch slot and SQL reuses the lua slot.
+ * Requirement 5 labs use Python, JavaScript, and Lua.
+ * The database still allows only python, scratch, and lua in code_drafts.lab,
+ * so JavaScript reuses the scratch slot. Older web drafts lived in scratch,
+ * and older SQL drafts lived in lua. Optional web and SQL practice save in
+ * this browser only.
  */
-export type LabId = "python" | "web" | "sql";
+export type LabId = "python" | "javascript" | "lua" | "web" | "sql";
 export type StorageLab = "python" | "scratch" | "lua";
+export type LocalDraftKey = StorageLab | "web-optional" | "sql-optional";
 
 export type WebFiles = { html: string; css: string; js: string };
 
 type LabBase = {
   id: LabId;
-  storageLab: StorageLab;
+  storageLab: StorageLab | null;
+  localKey: LocalDraftKey;
   req: string;
   title: string;
   language: string;
   industry: string;
-  explainQuestionId: string;
+  explainQuestionId: string | null;
   samples: string[];
+  required: boolean;
 };
 
 export type PythonLabMeta = LabBase & { kind: "python"; starter: string; buggy: string };
+export type JavaScriptLabMeta = LabBase & { kind: "javascript"; starter: string; buggy: string };
+export type LuaLabMeta = LabBase & { kind: "lua"; starter: string; buggy: string };
 export type WebLabMeta = LabBase & { kind: "web"; starter: WebFiles; buggy: WebFiles };
 export type SqlLabMeta = LabBase & { kind: "sql"; starter: string; buggy: string; seedSql: string };
-export type LabMeta = PythonLabMeta | WebLabMeta | SqlLabMeta;
+export type LabMeta = PythonLabMeta | JavaScriptLabMeta | LuaLabMeta | WebLabMeta | SqlLabMeta;
+export type ConsoleLabMeta = PythonLabMeta | JavaScriptLabMeta | LuaLabMeta;
 
 export const PYTHON_STARTER = `# Campout Packing Helper
 # Input: tonight's low temperature. Decisions: if / elif / else. Output: a packing list.
@@ -71,6 +80,78 @@ for i in range(3):
     print(names[i] + ": " + label)
 
 print("Total collected:", total)
+`;
+
+export const JAVASCRIPT_STARTER = `// Trail Snack Helper
+// Input: how many miles the hike is. Decision: if / else if / else. Output: a snack plan.
+
+const raw = input("How many miles is today's hike? ");
+const miles = Number(raw);
+
+if (raw.trim() === "" || Number.isNaN(miles)) {
+  print("Type a number of miles.");
+} else if (miles < 2) {
+  print("Short hike: pack a water bottle and a granola bar.");
+} else if (miles < 6) {
+  print("Medium hike: pack water, a sandwich, and a piece of fruit.");
+} else {
+  print("Long hike: pack extra water, lunch, and a salty snack.");
+}
+`;
+
+export const JAVASCRIPT_BUGGY = `// Meeting Roll Call
+// Read how many Scouts a patrol expected and how many came.
+// Decide whether the patrol is short, full, or over, then print the count.
+// Two bugs are planted in this program.
+
+const expected = input("How many Scouts did the patrol expect? ");
+const came = Number(input("How many Scouts came? "));
+
+print("Roll call");
+if (came < expected) {
+  print("The patrol is short.");
+} else if (came < expected) {
+  print("The patrol is full.");
+} else {
+  print("The patrol has extra Scouts.");
+}
+print("Came: " + came);
+`;
+
+export const LUA_STARTER = `-- Lantern Check
+-- Input: hours until lights out, and battery percent. Decision: if / elseif / else. Output: a lantern plan.
+
+local hours = tonumber(input("How many hours until lights out? "))
+local battery = tonumber(input("What percent is the lantern battery? "))
+
+if hours == nil or battery == nil then
+  print("Type numbers for hours and battery percent.")
+elseif battery < 20 then
+  print("Battery is low. Use the lantern only for the walk to the tent.")
+elseif hours > 3 and battery < 50 then
+  print("Save the lantern. Switch to a flashlight for camp chores.")
+else
+  print("Battery looks fine for evening activities.")
+end
+`;
+
+export const LUA_BUGGY = `-- Patrol Snack Count
+-- Read how many snacks the patrol packed and how many Scouts are hungry.
+-- Decide whether there are enough snacks, then print the leftover count.
+-- Two bugs are planted in this program.
+
+local snacks = input("How many snacks did the patrol pack? ")
+local hungry = tonumber(input("How many Scouts want a snack? "))
+
+print("Snack check")
+if snacks < hungry then
+  print("Not enough snacks.")
+elseif snacks < hungry then
+  print("Exactly enough snacks.")
+else
+  print("There are extra snacks.")
+end
+print("Snacks packed: " .. snacks)
 `;
 
 const WEB_STARTER: WebFiles = {
@@ -141,16 +222,18 @@ document.getElementById("show").addEventListener("click", function () {
 });`,
 };
 
-export const LABS: [PythonLabMeta, WebLabMeta, SqlLabMeta] = [
+export const REQUIREMENT_LABS: [PythonLabMeta, JavaScriptLabMeta, LuaLabMeta] = [
   {
     kind: "python",
     id: "python",
     storageLab: "python",
+    localKey: "python",
     req: "5a",
     title: "Python: Campout Packing Helper",
     language: "Python",
-    industry: "Science and engineering scripting",
+    industry: "Science, engineering, and AI",
     explainQuestionId: "5d.q1",
+    required: true,
     starter: PYTHON_STARTER,
     buggy: PYTHON_BUGGY,
     samples: [
@@ -162,14 +245,61 @@ export const LABS: [PythonLabMeta, WebLabMeta, SqlLabMeta] = [
     ],
   },
   {
+    kind: "javascript",
+    id: "javascript",
+    storageLab: "scratch",
+    localKey: "scratch",
+    req: "5b",
+    title: "JavaScript: Trail Snack Helper",
+    language: "JavaScript",
+    industry: "Browsers and apps",
+    explainQuestionId: "5b.js.q2",
+    required: true,
+    starter: JAVASCRIPT_STARTER,
+    buggy: JAVASCRIPT_BUGGY,
+    samples: [
+      "1 mile is a short hike: water and a granola bar.",
+      "2 miles and 5 miles are a medium hike.",
+      "6 miles is a long hike: extra water, lunch, and a salty snack.",
+      "A blank answer asks for a number of miles.",
+      "Roll-call challenge after both fixes: expected 8 and came 8 prints that the patrol is full. Before the fixes, expected stays text, so a comparison can go the wrong way, and the second test repeats the first so a full patrol is never labeled full.",
+    ],
+  },
+  {
+    kind: "lua",
+    id: "lua",
+    storageLab: "lua",
+    localKey: "lua",
+    req: "5c",
+    title: "Lua: Lantern Check",
+    language: "Lua",
+    industry: "Games, including Roblox",
+    explainQuestionId: "5c.lua.q2",
+    required: true,
+    starter: LUA_STARTER,
+    buggy: LUA_BUGGY,
+    samples: [
+      "2 hours and 10% battery: use the lantern only for the walk to the tent.",
+      "4 hours and 40% battery: save the lantern and use a flashlight for chores.",
+      "2 hours and 80% battery: the battery looks fine.",
+      "A word instead of a number asks for numbers.",
+      "Snack challenge after both fixes: 6 snacks and 6 hungry Scouts prints exactly enough. Before the fixes, snacks stays text, and the second test repeats the first so an exact match is never labeled exactly enough.",
+    ],
+  },
+];
+
+export const OPTIONAL_LABS: [WebLabMeta, SqlLabMeta] = [
+  {
     kind: "web",
     id: "web",
-    storageLab: "scratch",
-    req: "5b",
+    storageLab: null,
+    localKey: "web-optional",
+    req: "extra",
     title: "Web: Temperature Message Page",
     language: "HTML, CSS, and JavaScript",
-    industry: "Web",
-    explainQuestionId: "5d.q2",
+    industry: "Web pages",
+    explainQuestionId: null,
+    required: false,
     starter: WEB_STARTER,
     buggy: WEB_BUGGY,
     samples: [
@@ -183,12 +313,14 @@ export const LABS: [PythonLabMeta, WebLabMeta, SqlLabMeta] = [
   {
     kind: "sql",
     id: "sql",
-    storageLab: "lua",
-    req: "5c",
+    storageLab: null,
+    localKey: "sql-optional",
+    req: "extra",
     title: "SQL: Who still owes dues?",
     language: "SQL",
     industry: "Databases and websites",
-    explainQuestionId: "5d.q3",
+    explainQuestionId: null,
+    required: false,
     starter: DUES_STARTER_SQL,
     buggy: BADGES_BUGGY_SQL,
     seedSql: TROOP_SEED_SQL,
@@ -200,9 +332,11 @@ export const LABS: [PythonLabMeta, WebLabMeta, SqlLabMeta] = [
   },
 ];
 
+export const LABS: LabMeta[] = [...REQUIREMENT_LABS, ...OPTIONAL_LABS];
+
 export function storageLabFor(id: LabId): StorageLab {
   const lab = LABS.find((item) => item.id === id);
-  if (!lab) throw new Error(`Unknown lab ${id}`);
+  if (!lab?.storageLab) throw new Error(`Lab ${id} does not use a database slot`);
   return lab.storageLab;
 }
 
@@ -213,7 +347,7 @@ export function labById(id: LabId): LabMeta {
 }
 
 export function labByStorage(storageLab: StorageLab): LabMeta | undefined {
-  return LABS.find((item) => item.storageLab === storageLab);
+  return REQUIREMENT_LABS.find((item) => item.storageLab === storageLab);
 }
 
 export function parseWebDraft(code: string | null | undefined): WebFiles | null {
@@ -240,7 +374,21 @@ export function isLegacyWebDraft(code: string | null | undefined): boolean {
   return !!code?.trim() && parseWebDraft(code) === null;
 }
 
-/** Counselor report text. Legacy Scratch text is labeled and left unchanged. */
+export function looksLikeSqlDraft(code: string | null | undefined): boolean {
+  if (!code?.trim()) return false;
+  const text = code.trim();
+  if (/\blocal\b/.test(text) && /\bfunction\b/.test(text) && !/\bselect\b/i.test(text))
+    return false;
+  return /\b(SELECT|INSERT|UPDATE|DELETE|CREATE|WITH)\b/i.test(text);
+}
+
+export function looksLikeJavaScriptDraft(code: string | null | undefined): boolean {
+  if (!code?.trim()) return false;
+  if (parseWebDraft(code)) return false;
+  return /\b(const|let|function|console\.log|input\s*\()/.test(code);
+}
+
+/** Counselor report text. Older web or SQL drafts are labeled and left unchanged. */
 export function formatStoredDraft(id: LabId, code: string | null | undefined): string {
   if (!code?.trim()) return "(no draft saved)";
   if (id === "web") {
@@ -249,6 +397,18 @@ export function formatStoredDraft(id: LabId, code: string | null | undefined): s
       return `Earlier Scratch draft (kept as saved; not opened as a web page):\n\n${code}`;
     }
     return `HTML\n${files.html}\n\nCSS\n${files.css}\n\nJavaScript\n${files.js}`;
+  }
+  if (id === "javascript" && parseWebDraft(code)) {
+    return `Earlier web-page draft (kept as saved; not opened as standalone JavaScript):\n\n${formatStoredDraft("web", code)}`;
+  }
+  if (id === "javascript" && isLegacyWebDraft(code) && !looksLikeJavaScriptDraft(code)) {
+    return `Earlier Scratch or web draft (kept as saved):\n\n${code}`;
+  }
+  if (id === "lua" && looksLikeSqlDraft(code)) {
+    return `Earlier SQL draft (kept as saved; not opened as Lua):\n\n${code}`;
+  }
+  if (id === "sql" && !looksLikeSqlDraft(code) && /\blocal\b|\bfunction\b/.test(code)) {
+    return `Earlier Lua draft (kept as saved; not opened as SQL):\n\n${code}`;
   }
   return code;
 }

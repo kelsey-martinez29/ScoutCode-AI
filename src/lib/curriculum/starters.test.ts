@@ -51,9 +51,10 @@ function loadSqlJs() {
 describe("lab storage", () => {
   it("keeps the database lab values the schema already allows", () => {
     expect(storageLabFor("python")).toBe("python");
-    expect(storageLabFor("web")).toBe("scratch");
-    expect(storageLabFor("sql")).toBe("lua");
-    expect(LABS.map((lab) => lab.req)).toEqual(["5a", "5b", "5c"]);
+    expect(storageLabFor("javascript")).toBe("scratch");
+    expect(storageLabFor("lua")).toBe("lua");
+    expect(LABS.filter((lab) => lab.required).map((lab) => lab.req)).toEqual(["5a", "5b", "5c"]);
+    expect(LABS.filter((lab) => !lab.required).map((lab) => lab.id)).toEqual(["web", "sql"]);
   });
 
   it("treats old Scratch text as legacy and round-trips web files", () => {
@@ -63,6 +64,10 @@ describe("lab storage", () => {
     expect(parseWebDraft(serializeWebDraft(files))).toEqual(files);
     expect(formatStoredDraft("web", "when green flag clicked")).toContain("Earlier Scratch draft");
     expect(formatStoredDraft("sql", "SELECT 1")).toBe("SELECT 1");
+    expect(formatStoredDraft("javascript", serializeWebDraft(files))).toContain(
+      "Earlier web-page draft",
+    );
+    expect(formatStoredDraft("lua", "SELECT 1")).toContain("Earlier SQL draft");
   });
 });
 

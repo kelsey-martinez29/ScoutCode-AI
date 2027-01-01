@@ -16,9 +16,9 @@ ScoutCode AI is a web-based learning experience designed to guide Scouts through
 - **Saved code drafts** for programming practice.
 - **Supabase-backed authentication and data storage**.
 
-> **Development status:** Lessons follow the 2025 Programming merit badge requirements and pamphlet, in original wording. The Code Lab runs Python (Pyodide from a pinned CDN, inside a browser worker), HTML/CSS/JavaScript (sandboxed preview), and SQL (sql.js 1.17.0 files in `public/sql/`). No Scout code runs on the server. AI tutoring stays off. A third-party workbook PDF is not generated; counselors can print the review page. Completing the app does not award a merit badge; a counselor signs off in person.
+> **Development status:** Lessons follow the 2025 Programming merit badge requirements and pamphlet, in original wording. The Code Lab runs Python (Pyodide from a pinned CDN, inside a browser worker), standalone JavaScript (sandboxed worker), and Lua (wasmoon 1.16.0, WASM in `public/lua/`, inside a browser worker). Optional extra tabs still run HTML/CSS/JavaScript (sandboxed preview) and SQL (sql.js 1.17.0 files in `public/sql/`). No Scout code runs on the server. AI tutoring stays off. A third-party workbook PDF is not generated; counselors can print the review page. Completing the app does not award a merit badge; a counselor signs off in person.
 
-Pyodide is loaded in the browser from `https://cdn.jsdelivr.net/pyodide/v314.0.8/full/` and is not part of the Cloudflare Worker bundle. sql.js is MIT-licensed; its license is in `public/sql/LICENSE`.
+Pyodide is loaded in the browser from `https://cdn.jsdelivr.net/pyodide/v314.0.8/full/` and is not part of the Cloudflare Worker bundle. wasmoon is MIT-licensed; its license is in `public/lua/LICENSE`. sql.js is MIT-licensed; its license is in `public/sql/LICENSE`.
 
 ## Privacy
 
@@ -91,4 +91,4 @@ The correct Supabase schema, policies, and account setup must be configured befo
 
 ## Development approach
 
-Kelsey directs the product and tests it, using AI-assisted development. The 2025 merit badge curriculum and the in-browser Python, web, and SQL Code Lab were built with **Grok Build**.
+Kelsey directs the product and tests it, using AI-assisted development. The 2025 merit badge curriculum and the in-browser Python, JavaScript, and Lua Code Lab were built with **Grok Build**.

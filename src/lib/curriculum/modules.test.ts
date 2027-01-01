@@ -26,11 +26,15 @@ describe("module completion", () => {
     expect(m5.questions.map((q) => q.id)).toEqual([
       "5a.q1",
       "5d.q1",
-      "5b.q1",
-      "5d.q2",
-      "5c.q1",
-      "5d.q3",
+      "5b.js.q1",
+      "5b.js.q2",
+      "5c.lua.q1",
+      "5c.lua.q2",
     ]);
+    expect(m5.signoffs.map((s) => s.label).join(" ")).toContain("JavaScript");
+    expect(m5.signoffs.map((s) => s.label).join(" ")).toContain("Lua");
+    expect(JSON.stringify(m5)).not.toContain("Troop 99");
+    expect(m5.lesson.some((card) => card.examples && card.examples.length > 0)).toBe(true);
   });
 
   it("is NOT complete when all answers are approved but demos are not signed off", () => {
@@ -104,7 +108,8 @@ describe("curriculum boundaries", () => {
     expect(text).not.toContain("Ada Lovelace");
     expect(text).not.toContain("Grace Hopper");
     expect(text).not.toContain("Kotlin");
-    expect(text).not.toContain("Lua");
+    expect(text).toContain("Lua");
+    expect(text).toContain("three different languages with counselor approval");
     expect(text).not.toContain("Scratch:");
   });
 

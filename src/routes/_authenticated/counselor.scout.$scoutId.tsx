@@ -14,7 +14,7 @@ import {
   activeQuestions,
   requirement6Choice,
 } from "@/lib/curriculum/modules";
-import { LABS, formatStoredDraft } from "@/lib/curriculum/starters";
+import { OPTIONAL_LABS, REQUIREMENT_LABS, formatStoredDraft } from "@/lib/curriculum/starters";
 import { scoutWorkQuery } from "@/lib/queries";
 import { formatScoutInitials } from "@/lib/scout-identity";
 import type { Tables } from "@/integrations/supabase/types";
@@ -108,7 +108,7 @@ function Review() {
               );
             })}
             {m.codeLab &&
-              LABS.map((l) => {
+              REQUIREMENT_LABS.map((l) => {
                 const d = work.data!.drafts.find((x) => x.lab === l.storageLab);
                 return (
                   <div key={l.id} className="rounded-lg border p-4">
@@ -124,6 +124,20 @@ function Review() {
                   </div>
                 );
               })}
+            {m.codeLab && (
+              <p className="text-sm text-muted-foreground">
+                Extra web and SQL practice is optional. Those drafts save in the Scout's browser,
+                not as the requirement 5 programs. Older web drafts may still appear in the
+                JavaScript slot, and older SQL drafts may still appear in the Lua slot, until the
+                Scout saves a new program.
+              </p>
+            )}
+            {m.codeLab &&
+              OPTIONAL_LABS.map((l) => (
+                <p key={l.id} className="text-sm text-muted-foreground">
+                  Optional extra: {l.language}. Not required for 5(a), 5(b), or 5(c).
+                </p>
+              ))}
             {legacyExplain && (
               <p className="text-sm text-muted-foreground">
                 An older sign-off for a separate explanation step is still on file (
@@ -154,11 +168,25 @@ function Review() {
         );
       })}
       <EarlierAnswers responses={work.data.responses} />
+      <EarlierModule5Note responses={work.data.responses} />
       <p className="hidden print:block">
         Counselor signature: ______________________ Date: __________ (sign by hand; this app never
         generates signatures)
       </p>
     </main>
+  );
+}
+
+function EarlierModule5Note({ responses }: { responses: Tables<"responses">[] }) {
+  const oldIds = ["5b.q1", "5d.q2", "5c.q1", "5d.q3"];
+  const found = responses.filter((row) => oldIds.includes(row.question_id) && row.answer.trim());
+  if (found.length === 0) return null;
+  return (
+    <p className="text-sm text-muted-foreground">
+      Older 5(b) and 5(c) answers about a web page or SQL are kept below under Earlier answers. They
+      do not count toward the JavaScript and Lua questions. Demo Scouts may still have those older
+      answers.
+    </p>
   );
 }
 
